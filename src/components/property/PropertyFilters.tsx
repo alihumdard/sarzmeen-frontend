@@ -417,7 +417,10 @@ export default function PropertyFilters({
 
       {/* Desktop sidebar — the page itself scrolls here, so the whole panel
           can just sit in normal flow with no internal scroll container. */}
-      <div className="hidden overflow-hidden rounded-lg border border-border bg-white lg:block">
+      {/* Sticky, and scrollable within its own height: the filter list
+          outruns a short set of results, which otherwise left a column of
+          empty space beside them. */}
+      <div className="sticky top-4 hidden max-h-[calc(100vh-2rem)] overflow-y-auto overscroll-contain rounded-lg border border-border bg-white lg:block">
         {filterHeader}
         {filterSections}
       </div>

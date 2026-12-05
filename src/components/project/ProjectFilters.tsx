@@ -407,7 +407,10 @@ export default function ProjectFilters() {
       </button>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden w-full max-w-[280px] overflow-hidden rounded-xl border border-border bg-white lg:block">
+      {/* Sticky, and scrollable within its own height: the filter list is
+          far taller than a short set of results, which otherwise left the
+          page with a column of empty space beside it. */}
+      <aside className="sticky top-4 hidden max-h-[calc(100vh-2rem)] w-full max-w-[280px] overflow-y-auto overscroll-contain rounded-xl border border-border bg-white lg:block">
         {filterHeader}
 
         <div className="divide-y divide-border">

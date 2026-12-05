@@ -90,7 +90,7 @@ export default async function BlogPage({
           the columns stack.
         */}
         <div className="container-page grid items-start gap-6 lg:grid-cols-[250px_1fr]">
-          <div className="order-2 min-w-0 lg:order-1">
+          <div className="order-2 min-w-0 lg:order-1 lg:sticky lg:top-4">
             <BlogSidebar activeCategory={category} activeTag={tag} />
           </div>
           <div className="order-1 min-w-0 lg:order-2">
