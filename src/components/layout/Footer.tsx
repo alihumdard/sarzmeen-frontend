@@ -132,26 +132,17 @@ export default function Footer() {
       {/* Columns */}
       <div className="container-page py-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-8 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-8">
-          {/* Brand — the light variant, whose name is white instead of
-              near-black so it reads on this dark panel. The tagline is
-              set as text here too, matching the header. */}
+          {/* Brand — the light variant of the lock-up, whose wordmark is
+              white instead of near-black so it reads on this dark panel. */}
           <div className="col-span-2 xl:w-[320px] xl:shrink-0">
-            <Link href="/" className="inline-flex flex-col items-stretch gap-[4px]">
+            <Link href="/" className="inline-flex">
               <Image
-                src="/logos/sarzmeenx-name-light.png"
+                src="/logos/sarzmeenx-horizontal-light.png"
                 alt="SarzameenX — Your Property, Our Priority"
-                width={1128}
+                width={938}
                 height={240}
-                className="h-[30px] w-auto"
+                className="h-9 w-auto"
               />
-              <span
-                aria-hidden="true"
-                className="flex items-center gap-[5px] text-[8px] font-semibold uppercase tracking-[0.12em] text-white/70"
-              >
-                <span className="h-px flex-1 bg-[#3DBB6E]" />
-                Your Property, Our Priority
-                <span className="h-px flex-1 bg-[#3DBB6E]" />
-              </span>
             </Link>
 
             <p className="mt-3 text-[13px] leading-relaxed text-white/60">

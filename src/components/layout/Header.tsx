@@ -65,32 +65,24 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-white">
       <div className="container-page flex h-[67px] items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:pl-[calc(2rem+10px)]">
-        {/* Logo — mark and name as artwork; the tagline strip is rebuilt
-            from text and two rules. Baked into the image that strip is
-            33:1, so at any width a 67px header allows it lands under 5px
-            tall and cannot be read. Rebuilt, it matches the artwork and
-            stays legible. */}
+        {/* Logo — the supplied lock-up as one image, laid out side by
+            side rather than stacked so it fits a 67px header. The
+            tagline renders around 4px here and reads as a grey line
+            rather than words; keeping the artwork whole was the choice,
+            over rebuilding that strip in markup. */}
         <Link
           href="/"
-          className="flex shrink-0 flex-col items-stretch gap-[3px]"
+          className="flex shrink-0 items-center"
           onClick={closeMobileMenu}
         >
           <Image
-            src="/logos/sarzmeenx-name.png"
+            src="/logos/sarzmeenx-horizontal.png"
             alt="SarzameenX — Your Property, Our Priority"
-            width={1128}
+            width={938}
             height={240}
             priority
-            className="h-[26px] w-auto sm:h-[30px]"
+            className="h-9 w-auto sm:h-10"
           />
-          <span
-            aria-hidden="true"
-            className="flex items-center gap-[5px] text-[7px] font-semibold uppercase tracking-[0.12em] text-heading/70 sm:text-[8px]"
-          >
-            <span className="h-px flex-1 bg-primary" />
-            Your Property, Our Priority
-            <span className="h-px flex-1 bg-primary" />
-          </span>
         </Link>
 
         {/* Desktop navigation */}
