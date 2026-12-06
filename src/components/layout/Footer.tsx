@@ -136,16 +136,21 @@ export default function Footer() {
               near-black so it reads on this dark panel. The tagline is
               set as text here too, matching the header. */}
           <div className="col-span-2 xl:w-[320px] xl:shrink-0">
-            <Link href="/" className="inline-flex flex-col items-start gap-[4px]">
+            <Link href="/" className="inline-flex flex-col items-stretch gap-[4px]">
               <Image
                 src="/logos/sarzmeenx-name-light.png"
-                alt="SarzameenX"
+                alt="SarzameenX — Your Property, Our Priority"
                 width={1128}
                 height={240}
                 className="h-[30px] w-auto"
               />
-              <span className="whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
+              <span
+                aria-hidden="true"
+                className="flex items-center gap-[5px] text-[8px] font-semibold uppercase tracking-[0.12em] text-white/70"
+              >
+                <span className="h-px flex-1 bg-[#3DBB6E]" />
                 Your Property, Our Priority
+                <span className="h-px flex-1 bg-[#3DBB6E]" />
               </span>
             </Link>
 
