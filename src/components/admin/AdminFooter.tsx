@@ -12,7 +12,7 @@ export default function AdminFooter() {
           <span className="hidden text-gray-300 sm:inline">|</span>
 
           <span>
-            Crafted with <span className="text-red-500">♥</span> by Sarzameen
+            Crafted with <span className="text-red-500">♥</span> by SarzameenX
             Team
           </span>
         </div>

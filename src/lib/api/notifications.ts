@@ -79,7 +79,7 @@ export function describeNotification(n: AppNotification): {
         detail: typeof d.title === "string" ? d.title : "One of your listings was updated.",
       };
     case "welcome":
-      return { title: "Welcome to Sarzameen", detail: "Your account is ready." };
+      return { title: "Welcome to SarzameenX", detail: "Your account is ready." };
     default:
       return {
         title: typeof d.title === "string" ? d.title : "Notification",

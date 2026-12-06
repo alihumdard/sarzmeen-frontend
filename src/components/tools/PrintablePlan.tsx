@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   areaUnit,
   buildDatedSchedule,
@@ -40,7 +39,7 @@ type Props = {
  *
  * Hidden on screen and revealed only while printing, so the buyer sees the
  * interactive calculator and the printer gets a clean document — with the
- * Sarzameen header, a repeating table head and a footer on every page.
+ * SarzameenX header, a repeating table head and a footer on every page.
  */
 export default function PrintablePlan({
   plan,
@@ -72,15 +71,15 @@ export default function PrintablePlan({
     <div className="printable-plan" aria-hidden="true">
       <header className="pp-head">
         <div className="pp-brand">
-          <Image
-            src="/logos/sarzmeenx-icon.png"
-            alt=""
-            width={504}
-            height={607}
-            className="pp-logo"
-          />
-          <div>
-            <p className="pp-name">SarzameenX</p>
+          {/* A plain img, not next/image: the optimiser serves this through
+              a route that may not have resolved when the print dialog
+              opens, and the mark then prints as a gap. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logos/sarzmeenx-icon.png" alt="" className="pp-logo" />
+          <div className="pp-wordmark">
+            <p className="pp-name">
+              Sarzameen<span className="pp-x">X</span>
+            </p>
             <p className="pp-tagline">Your Property, Our Priority</p>
           </div>
         </div>
@@ -225,7 +224,7 @@ export default function PrintablePlan({
 
       <footer className="pp-foot">
         <span>SarzameenX — Pakistan&apos;s trusted property marketplace</span>
-        <span>info@sarzmeen.com · +92 300 1234567</span>
+        <span>sarzameenx.com · info@sarzameen.com</span>
       </footer>
     </div>
   );

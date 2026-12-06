@@ -138,7 +138,7 @@ export default function VideoCategoriesPanel() {
       {open && (
         <div className="border-t border-gray-100 px-5 py-4">
           <p className="text-[12px] text-gray-500">
-            Your own groupings, shown under &ldquo;Sarzameen&rdquo; on the
+            Your own groupings, shown under &ldquo;SarzameenX&rdquo; on the
             public page. Removing one keeps its videos.
           </p>
 

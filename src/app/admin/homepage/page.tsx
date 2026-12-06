@@ -404,7 +404,7 @@ export default function HomepageCmsPage() {
       {activeTab === "whyChoose" && (
         <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
           <div className="space-y-5 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-            <h2 className="text-[14px] font-semibold text-gray-800">Why Choose Sarzameen</h2>
+            <h2 className="text-[14px] font-semibold text-gray-800">Why Choose SarzameenX</h2>
 
             <Field label="Section Heading" value={settings.whyChoose.heading} onChange={(v) => updateWhyChoose("heading", v)} />
             <Field label="Subtitle" value={settings.whyChoose.subtitle} onChange={(v) => updateWhyChoose("subtitle", v)} />

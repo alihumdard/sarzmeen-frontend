@@ -91,7 +91,7 @@ export default function StayUpdatedStrip({
 
               <div className="min-w-0">
                 <h2 className={`text-[17px] font-bold ${styles.heading}`}>
-                  Stay Updated with Sarzameen
+                  Stay Updated with SarzameenX
                 </h2>
                 <p className={`mt-1 text-[12px] leading-relaxed ${styles.body}`}>
                   Subscribe to get the latest property updates, market insights

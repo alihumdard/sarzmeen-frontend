@@ -557,38 +557,62 @@
     border-top: 1px dashed #c9d4cf;
   }
 
+  /*
+   * The head is a band rather than a rule: a schedule is often printed
+   * and handed over, and the band carries the brand at a glance where a
+   * hairline did not. The tint is laid with a border so that it survives
+   * a printer set to ignore backgrounds.
+   */
   .pp-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid #1f7a4d;
-    padding-bottom: 8pt;
+    gap: 10pt;
+    background: #f2f8f4 !important;
+    border: 0.5pt solid #cfe3d7;
+    border-left: 3pt solid #1f7a4d;
+    border-radius: 2pt;
+    padding: 7pt 9pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .pp-brand {
     display: flex;
     align-items: center;
-    gap: 8pt;
+    gap: 7pt;
   }
 
   .pp-logo {
-    width: 28pt;
-    height: 28pt;
+    width: 26pt;
+    height: 26pt;
     object-fit: contain;
+  }
+
+  .pp-wordmark {
+    /* The rule under the tagline mirrors the rules in the mark itself. */
+    border-bottom: 0.5pt solid #bcd9c7;
+    padding-bottom: 1.5pt;
   }
 
   .pp-name {
     font-size: 14pt;
     font-weight: 700;
+    color: #15351f;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .pp-x {
     color: #1f7a4d;
-    line-height: 1.1;
   }
 
   .pp-tagline {
-    font-size: 7.5pt;
-    color: #555;
-    letter-spacing: 0.04em;
+    font-size: 6pt;
+    color: #5d7367;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+    margin-top: 1pt;
   }
 
   .pp-meta {
@@ -604,14 +628,29 @@
 
   .pp-title {
     margin-top: 12pt;
-    font-size: 15pt;
+    font-size: 14pt;
     font-weight: 700;
     text-align: center;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #15351f;
+  }
+
+  /* A short rule under the heading, echoing the ones around the tagline
+     in the mark, so the document reads as one piece. */
+  .pp-title::after {
+    content: "";
+    display: block;
+    width: 34pt;
+    height: 1.5pt;
+    background: #1f7a4d !important;
+    margin: 3pt auto 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .pp-subtitle {
-    margin-top: 2pt;
+    margin-top: 3pt;
     text-align: center;
     font-size: 9pt;
     color: #444;
@@ -628,7 +667,7 @@
   .pp-summary td,
   .pp-schedule th,
   .pp-schedule td {
-    border: 0.5pt solid #bbb;
+    border: 0.5pt solid #cfdbd4;
     padding: 4pt 6pt;
   }
 
@@ -636,8 +675,10 @@
   .pp-schedule thead th {
     background: #1f7a4d !important;
     color: #fff !important;
-    font-size: 8.5pt;
+    font-size: 8pt;
     font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     /* Chrome drops backgrounds when printing unless asked to keep them. */
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -685,10 +726,13 @@
   .pp-foot {
     display: flex;
     justify-content: space-between;
-    border-top: 0.5pt solid #bbb;
+    gap: 10pt;
+    border-top: 1.5pt solid #1f7a4d;
     margin-top: 10pt;
     padding-top: 5pt;
     font-size: 7.5pt;
-    color: #666;
+    color: #5d7367;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

@@ -164,7 +164,7 @@ export default async function VideoPage({ params }: { params: Params }) {
                       {video.owner?.name ?? "SarzameenX"}
                     </span>
                     <span className="block text-[11px] text-muted">
-                      See all Sarzameen guides
+                      See all SarzameenX guides
                     </span>
                   </span>
                 </Link>

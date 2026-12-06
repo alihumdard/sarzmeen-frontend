@@ -397,7 +397,7 @@ export default function AddBlogModal({ open, onClose }: AddBlogModalProps) {
               >
                 <Field label="Meta Title">
                   <input
-                    placeholder="e.g. Top 10 Real Estate Investment Tips in Pakistan | Sarzameen"
+                    placeholder="e.g. Top 10 Real Estate Investment Tips in Pakistan | SarzameenX"
                     className={adminInputClass}
                   />
                 </Field>

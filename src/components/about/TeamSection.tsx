@@ -112,7 +112,7 @@ export default function TeamSection() {
 function getMemberDescription(role: string) {
   switch (role) {
     case "Chief Executive Officer":
-      return "Driving Sarzameen's vision and building a better real estate experience across Pakistan.";
+      return "Driving SarzameenX's vision and building a better real estate experience across Pakistan.";
 
     case "Chief Operating Officer":
       return "Ensuring seamless operations and an exceptional experience for our users.";
@@ -121,7 +121,7 @@ function getMemberDescription(role: string) {
       return "Helping clients discover the right property opportunities with confidence.";
 
     case "Head of Marketing":
-      return "Building Sarzameen's brand and connecting our platform with a growing community.";
+      return "Building SarzameenX's brand and connecting our platform with a growing community.";
 
     default:
       return "Helping make property buying, selling and investing simpler for everyone.";

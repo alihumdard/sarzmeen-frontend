@@ -834,7 +834,7 @@ export default function AdminSidebar({
       {/* Footer */}
       <div className="shrink-0 border-t border-white/10 px-5 py-4">
         <p className="text-[11px] font-medium text-white/75">
-          Sarzameen Admin Panel
+          SarzameenX Admin Panel
         </p>
 
         <p className="mt-1 text-[9px] text-white/40">

@@ -20,7 +20,7 @@ export default function MessagesPage() {
               Messages
             </h1>
             <p className="mt-1 text-[13px] text-muted">
-              Your conversations with agents, agencies and the Sarzameen team.
+              Your conversations with agents, agencies and the SarzameenX team.
             </p>
           </div>
 

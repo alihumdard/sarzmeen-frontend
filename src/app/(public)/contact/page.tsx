@@ -228,10 +228,10 @@ export default function ContactPage() {
             </aside>
           </div>
 
-          {/* Why Contact Sarzameen */}
+          {/* Why Contact SarzameenX */}
           <section className="mt-6 rounded-lg border border-primary/10 bg-surface p-5 sm:p-6">
             <h2 className="text-center text-[18px] font-bold text-heading">
-              Why Contact Sarzameen?
+              Why Contact SarzameenX?
             </h2>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -337,7 +337,7 @@ export default function ContactPage() {
 
             <div className="absolute left-4 top-4 max-w-[260px] rounded-lg bg-white p-4 shadow-[0_10px_26px_rgba(15,35,28,0.14)]">
               <h3 className="text-[13px] font-bold text-heading">
-                Sarzameen Head Office
+                SarzameenX Head Office
               </h3>
               <p className="mt-2 text-[12px] leading-relaxed text-muted">
                 123 Main Boulevard, Lahore, Punjab, Pakistan

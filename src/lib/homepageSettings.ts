@@ -70,7 +70,7 @@ export const defaultHero: HeroBannerSettings = {
 };
 
 export const defaultWhyChoose: WhyChooseSettings = {
-  heading: "Why Choose Sarzameen?",
+  heading: "Why Choose SarzameenX?",
   subtitle: "We make property search simple, transparent and reliable.",
   image: "/images/interior-1.jpg",
   features: [

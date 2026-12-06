@@ -79,7 +79,7 @@ export const whyChooseUs = {
 
 export const team = {
   eyebrow: "OUR TEAM",
-  heading: "Meet the People Behind Sarzameen",
+  heading: "Meet the People Behind SarzameenX",
   members: [
     {
       id: "m1",

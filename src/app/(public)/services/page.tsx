@@ -18,7 +18,7 @@ const PAGE_SIZE = 4;
 export const metadata: Metadata = {
   title: "Services — Property Dealing, Payment Plans, SEO & Websites",
   description:
-    "Property dealing, payment plan creation, SEO, website development, photography and investment advisory from the Sarzameen team in Lahore.",
+    "Property dealing, payment plan creation, SEO, website development, photography and investment advisory from the SarzameenX team in Lahore.",
 };
 
 export default async function ServicesPage({

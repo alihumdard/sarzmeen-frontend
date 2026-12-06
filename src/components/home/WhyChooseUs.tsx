@@ -43,7 +43,7 @@ export default async function WhyChooseUs() {
       <div className="relative h-[200px] sm:h-[220px]">
         <Image
           src={settings.image}
-          alt="Why choose Sarzameen"
+          alt="Why choose SarzameenX"
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover"

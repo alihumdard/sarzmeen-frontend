@@ -88,7 +88,7 @@ export async function api<T = unknown>(
      */
     const message =
       res.status === 401 && !/^\/(login|register|me|logout)$/.test(path)
-        ? "Your session has expired. Open Sarzameen in another tab, log in again, then press save here — your details are still filled in."
+        ? "Your session has expired. Open SarzameenX in another tab, log in again, then press save here — your details are still filled in."
         : (json.message ?? "Request failed");
 
     const error = new Error(message) as Error & {

@@ -229,7 +229,7 @@ export default function Testimonials() {
                 </svg>
               </span>
               <span className="text-[15px] font-bold text-white">
-                Sarzmeen<span className="text-[#3DBB6E]">.com</span>
+                Sarzameen<span className="text-[#3DBB6E]">X</span>
               </span>
             </div>
 

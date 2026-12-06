@@ -1,7 +1,7 @@
 /**
  * Agency shapes used by the public site.
  *
- * Sarzameen is a multi-vendor marketplace: an Agency registers, its owner
+ * SarzameenX is a multi-vendor marketplace: an Agency registers, its owner
  * logs in, and the owner adds team members as agents. These types mirror
  * what the Laravel API is expected to return, so swapping the mock data for
  * a real response should not require touching the components.

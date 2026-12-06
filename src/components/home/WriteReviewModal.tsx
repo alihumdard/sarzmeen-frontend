@@ -111,7 +111,7 @@ export default function WriteReviewModal({
             </h2>
             <p className="mt-1 text-[13px] text-muted">
               Tell other buyers and sellers about your experience with
-              Sarzmeen.
+              SarzameenX.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">

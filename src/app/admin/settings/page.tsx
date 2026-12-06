@@ -236,7 +236,7 @@ function SeoTab({ values, set }: TabProps) {
         <AdminFormField label="Title Template" name="titleTemplate" className="sm:col-span-2">
           <input id="titleTemplate" value={str(values.titleTemplate)} onChange={(e) => set("titleTemplate", e.target.value)} className={adminInputClass} />
           <p className="mt-1 text-[10px] text-gray-400">
-            Use %s for the page name, e.g. &quot;%s | Sarzameen&quot;
+            Use %s for the page name, e.g. &quot;%s | SarzameenX&quot;
           </p>
         </AdminFormField>
 
