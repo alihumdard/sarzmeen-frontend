@@ -385,7 +385,7 @@ export default function MyPlansPage() {
 
 /** One plan written out as plain text, for the clipboard. */
 function planAsText(plan: SavedPlan, doc: PlanDocument): string {
-  const lines: string[] = ["Payment Plan — Sarzameen.com", plan.title, ""];
+  const lines: string[] = ["Payment Plan — SarzameenX", plan.title, ""];
 
   if (doc.area && doc.rate > 0) {
     lines.push(`Property Size: ${doc.area.toLocaleString()} ${doc.unitShort}`);

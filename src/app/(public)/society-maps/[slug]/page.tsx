@@ -36,7 +36,7 @@ export async function generateMetadata({
   const map = payload.data;
 
   return {
-    title: map.metaTitle ?? `${map.title} — Sarzameen.com`,
+    title: map.metaTitle ?? `${map.title} — SarzameenX`,
     description:
       map.metaDescription ??
       map.summary ??

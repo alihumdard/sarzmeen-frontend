@@ -6,7 +6,7 @@ import RedirectIfAuthenticated from "@/components/auth/RedirectIfAuthenticated";
 export const metadata: Metadata = {
   title: "Login",
   description:
-    "Log in to your Sarzameen.com account to access saved properties, inquiries and property alerts.",
+    "Log in to your SarzameenX account to access saved properties, inquiries and property alerts.",
 };
 
 /** Plain centered auth page, matching the register page. */

@@ -73,14 +73,14 @@ export default function PrintablePlan({
       <header className="pp-head">
         <div className="pp-brand">
           <Image
-            src="/logos/sarzmeen-icon.png"
+            src="/logos/sarzmeenx-icon.png"
             alt=""
-            width={40}
-            height={40}
+            width={504}
+            height={607}
             className="pp-logo"
           />
           <div>
-            <p className="pp-name">Sarzameen.com</p>
+            <p className="pp-name">SarzameenX</p>
             <p className="pp-tagline">Your Property, Our Priority</p>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function PrintablePlan({
       </p>
 
       <footer className="pp-foot">
-        <span>Sarzameen.com — Pakistan&apos;s trusted property marketplace</span>
+        <span>SarzameenX — Pakistan&apos;s trusted property marketplace</span>
         <span>info@sarzmeen.com · +92 300 1234567</span>
       </footer>
     </div>

@@ -8,7 +8,7 @@ import type { VideoCategoryGroup } from "@/types/video";
 export const metadata: Metadata = {
   title: "Sarzameen X Tube — Property Videos & Guides",
   description:
-    "Property walkthroughs, area guides and how-to videos from Sarzameen.com and the agencies and agents listing with us.",
+    "Property walkthroughs, area guides and how-to videos from SarzameenX and the agencies and agents listing with us.",
 };
 
 async function getVideos(): Promise<Video[]> {

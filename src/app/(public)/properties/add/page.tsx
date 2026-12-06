@@ -7,14 +7,14 @@ import { ShieldCheckIcon, SupportIcon, UsersIcon } from "@/components/ui/Icons";
 export const metadata: Metadata = {
   title: "List Your Property",
   description:
-    "List your property for sale on Sarzameen.com — reach thousands of verified buyers across Lahore.",
+    "List your property for sale on SarzameenX — reach thousands of verified buyers across Lahore.",
 };
 
 const benefits = [
   {
     Icon: UsersIcon,
     title: "Wide Reach",
-    description: "Thousands of active buyers browse Sarzameen.com every day",
+    description: "Thousands of active buyers browse SarzameenX every day",
   },
   {
     Icon: ShieldCheckIcon,

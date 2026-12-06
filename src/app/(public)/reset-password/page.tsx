@@ -4,7 +4,7 @@ import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
 
 export const metadata: Metadata = {
   title: "Set a New Password",
-  description: "Choose a new password for your Sarzameen.com account.",
+  description: "Choose a new password for your SarzameenX account.",
 };
 
 export default function ResetPasswordPage() {

@@ -5,7 +5,7 @@ import RedirectIfAuthenticated from "@/components/auth/RedirectIfAuthenticated";
 export const metadata: Metadata = {
   title: "Register",
   description:
-    "Create a Sarzameen.com account as a user, agent or agency — save properties, list them, or register your firm and manage your team.",
+    "Create a SarzameenX account as a user, agent or agency — save properties, list them, or register your firm and manage your team.",
 };
 
 /**

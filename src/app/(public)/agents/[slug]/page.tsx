@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: AgentPageProps): Promise<Meta
     const agent = await serverApi<{ data: AgentDetail }>(`/agents/${slug}`);
     return {
       title: agent.data.name,
-      description: `View properties listed by ${agent.data.name} on Sarzameen.com.`,
+      description: `View properties listed by ${agent.data.name} on SarzameenX.`,
     };
   } catch {
     return { title: "Agent Not Found" };

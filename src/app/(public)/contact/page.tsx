@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Sarzameen.com for property guidance, listing support and real estate assistance across Pakistan.",
+    "Contact SarzameenX for property guidance, listing support and real estate assistance across Pakistan.",
 };
 
 const contactChannels = [
@@ -116,12 +116,12 @@ const offices = [
 
 const faqs = [
   {
-    q: "How can I list my property on Sarzameen.com?",
+    q: "How can I list my property on SarzameenX?",
     a: "Create an account, go to \"Add Property\" and fill in your listing details. Our team reviews and publishes it within 24 hours.",
   },
   {
     q: "How long does it take to sell a property?",
-    a: "It varies by location and price, but verified listings on Sarzameen.com typically get inquiries within the first week.",
+    a: "It varies by location and price, but verified listings on SarzameenX typically get inquiries within the first week.",
   },
   {
     q: "Is there any fee for listing a property?",
@@ -136,7 +136,7 @@ const faqs = [
     a: "Use the form on this page, call or WhatsApp us directly, or email info@sarzameen.com — we typically reply within a few hours.",
   },
   {
-    q: "In which cities is Sarzameen.com available?",
+    q: "In which cities is SarzameenX available?",
     a: "We currently cover Lahore, Islamabad, Karachi, Rawalpindi, Faisalabad and Multan, with more cities being added regularly.",
   },
 ];

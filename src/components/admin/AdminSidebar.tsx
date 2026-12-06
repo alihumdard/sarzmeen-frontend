@@ -758,16 +758,16 @@ export default function AdminSidebar({
           className="flex items-center gap-2"
         >
           <Image
-            src="/logos/sarzmeen-icon.png"
-            alt="Sarzameen"
-            width={38}
-            height={38}
+            src="/logos/sarzmeenx-icon.png"
+            alt="SarzameenX"
+            width={504}
+            height={607}
             className="h-9 w-9 object-contain"
           />
 
           <div className="leading-none">
             <div className="text-[18px] font-bold tracking-tight text-white">
-              SARZAMEEN
+              SARZAMEEN<span className="text-[#3DBB6E]">X</span>
             </div>
 
             <div className="mt-1 text-[7px] font-semibold tracking-[0.08em] text-white/55">

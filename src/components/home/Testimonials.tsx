@@ -190,7 +190,7 @@ export default function Testimonials() {
             </h2>
             <p className="mt-1.5 max-w-[360px] text-[13px] leading-relaxed text-white/70">
               Join thousands of successful agents and list your property on
-              Sarzmeen.com today.
+              SarzameenX today.
             </p>
             <Link
               href="/properties/add"

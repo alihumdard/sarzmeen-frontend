@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 
   return {
-    title: `${service.title} — Sarzameen.com`,
+    title: `${service.title} — SarzameenX`,
     description: service.summary,
   };
 }

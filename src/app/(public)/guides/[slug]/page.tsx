@@ -161,7 +161,7 @@ export default async function VideoPage({ params }: { params: Params }) {
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-[12.5px] font-semibold text-heading">
-                      {video.owner?.name ?? "Sarzameen.com"}
+                      {video.owner?.name ?? "SarzameenX"}
                     </span>
                     <span className="block text-[11px] text-muted">
                       See all Sarzameen guides

@@ -5,7 +5,7 @@ import RedirectIfAuthenticated from "@/components/auth/RedirectIfAuthenticated";
 export const metadata: Metadata = {
   title: "Forgot Password",
   description:
-    "Send yourself a link to set a new password for your Sarzameen.com account.",
+    "Send yourself a link to set a new password for your SarzameenX account.",
 };
 
 /** Plain centered auth page, matching login and register. */

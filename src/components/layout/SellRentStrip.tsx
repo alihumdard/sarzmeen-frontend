@@ -15,7 +15,7 @@ export default function SellRentStrip() {
           </h2>
           <p className="mt-1.5 text-[13px] text-white/85">
             Join thousands of successful agents and list your property on
-            Sarzameen.com
+            SarzameenX
           </p>
         </div>
 

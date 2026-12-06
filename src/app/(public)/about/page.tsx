@@ -9,14 +9,14 @@ import StayUpdatedStrip from "@/components/layout/StayUpdatedStrip";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Sarzameen.com is Pakistan's most trusted real estate platform, committed to simplifying the property journey for buyers, sellers and investors.",
+    "SarzameenX is Pakistan's most trusted real estate platform, committed to simplifying the property journey for buyers, sellers and investors.",
 };
 
 export default function AboutPage() {
   return (
     <main>
       <PageBanner
-        title="About Sarzameen.com"
+        title="About SarzameenX"
         subtitle="Pakistan's most trusted real estate platform"
         description="We are committed to simplifying the property journey for buyers, sellers and investors through transparency, innovation and unmatched expertise."
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}

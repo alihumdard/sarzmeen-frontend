@@ -368,7 +368,7 @@ export default function SubmitMapDialog() {
                   {/* For anyone who would rather just talk to somebody. */}
                   <a
                     href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                      "Assalam o Alaikum, I would like to submit a society map for Sarzameen.com.",
+                      "Assalam o Alaikum, I would like to submit a society map for SarzameenX.",
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

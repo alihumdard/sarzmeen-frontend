@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
     const text = (v: unknown, fallback = "") =>
         v == null || v === "" ? fallback : String(v);
 
-    const title = text(seo.metaTitle, "Sarzameen.com");
-    const template = text(seo.titleTemplate, "%s | Sarzameen.com");
+    const title = text(seo.metaTitle, "SarzameenX");
+    const template = text(seo.titleTemplate, "%s | SarzameenX");
     const description = text(
         seo.metaDescription,
         "Discover properties, real estate projects and property opportunities across Pakistan.",

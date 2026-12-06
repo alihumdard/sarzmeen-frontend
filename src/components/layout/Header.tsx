@@ -65,26 +65,22 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-white">
       <div className="container-page flex h-[67px] items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:pl-[calc(2rem+10px)]">
-        {/* Logo — icon + HTML wordmark, matching the footer brand mark
-            (the source PNG bakes ".com" in near-black, which is fine on
-            white here, but pairing it separately keeps both header and
-            footer visually consistent). */}
+        {/* Logo — the full lock-up (mark, wordmark and tagline) laid out
+            side by side, so the tagline stays legible in a 67px header
+            where the stacked artwork would shrink it away. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-1.5"
+          className="flex shrink-0 items-center"
           onClick={closeMobileMenu}
         >
           <Image
-            src="/logos/sarzmeen-icon.png"
-            alt=""
-            width={590}
-            height={799}
+            src="/logos/sarzmeenx-horizontal.png"
+            alt="SarzameenX — Your Property, Our Priority"
+            width={938}
+            height={240}
             priority
-            className="h-8 w-auto sm:h-9"
+            className="h-9 w-auto sm:h-10"
           />
-          <span className="text-xl font-bold text-heading sm:text-2xl">
-            Sarzmeen<span className="text-primary">.com</span>
-          </span>
         </Link>
 
         {/* Desktop navigation */}

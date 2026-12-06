@@ -359,7 +359,7 @@ export default function PaymentCalculator({
 
   /** The plan as pasteable text, for WhatsApp and email. */
   const planAsText = () => {
-    const lines: string[] = ["Payment Plan — Sarzameen.com"];
+    const lines: string[] = ["Payment Plan — SarzameenX"];
     if (title) lines.push(title);
     lines.push("");
 

@@ -7,7 +7,7 @@ export const servicesIntro = {
   eyebrow: "WHAT WE DO",
   heading: "Services for Buyers, Sellers and Developers",
   paragraphs: [
-    "Sarzameen.com is more than a listing site. We work with buyers finding their first home, owners selling without an agent, and developers launching a project — each needs something different from us.",
+    "SarzameenX is more than a listing site. We work with buyers finding their first home, owners selling without an agent, and developers launching a project — each needs something different from us.",
     "Everything below is handled by our own team in Lahore. Tell us what you are working on and we will say plainly whether we can help.",
   ],
 };

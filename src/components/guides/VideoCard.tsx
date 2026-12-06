@@ -77,7 +77,7 @@ export default function VideoCard({ video }: { video: Video }) {
             )}
           </svg>
           <span className="truncate">
-            {video.owner?.name ?? "Sarzameen.com"}
+            {video.owner?.name ?? "SarzameenX"}
           </span>
         </p>
 

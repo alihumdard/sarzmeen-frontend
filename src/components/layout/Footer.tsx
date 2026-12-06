@@ -132,25 +132,21 @@ export default function Footer() {
       {/* Columns */}
       <div className="container-page py-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-8 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-8">
-          {/* Brand — the full logo file bakes ".com" in near-black, which
-              disappears on this dark background, so the icon and wordmark
-              are paired separately here instead. */}
+          {/* Brand — the light variant of the lock-up, whose wordmark is
+              white instead of near-black so it reads on this dark panel. */}
           <div className="col-span-2 xl:w-[320px] xl:shrink-0">
-            <Link href="/" className="inline-flex items-end gap-1">
+            <Link href="/" className="inline-flex">
               <Image
-                src="/logos/sarzmeen-icon.png"
-                alt=""
-                width={590}
-                height={799}
-                className="h-7 w-auto"
+                src="/logos/sarzmeenx-horizontal-light.png"
+                alt="SarzameenX — Your Property, Our Priority"
+                width={938}
+                height={240}
+                className="h-9 w-auto"
               />
-              <span className="text-lg font-bold text-white">
-                Sarzmeen<span className="text-[#3DBB6E]">.com</span>
-              </span>
             </Link>
 
             <p className="mt-3 text-[13px] leading-relaxed text-white/60">
-              Sarzameen.com is Lahore&apos;s trusted real estate platform,
+              SarzameenX is Lahore&apos;s trusted real estate platform,
               connecting buyers and sellers with verified listings and
               genuine agents.
             </p>
@@ -214,7 +210,7 @@ export default function Footer() {
       {/* Copyright */}
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-4 text-[12px] text-white/50 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Sarzmeen.com. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SarzameenX. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link href="/privacy" className="transition-colors hover:text-white">

@@ -138,7 +138,7 @@ export default function FaqFormModal({
           <input
             value={form.question}
             onChange={(event) => update("question", event.target.value)}
-            placeholder="e.g. How can I list my property on Sarzameen.com?"
+            placeholder="e.g. How can I list my property on SarzameenX?"
             className={adminInputClass}
           />
         </Field>
