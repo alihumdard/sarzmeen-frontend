@@ -65,22 +65,26 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-white">
       <div className="container-page flex h-[67px] items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:pl-[calc(2rem+10px)]">
-        {/* Logo — the full lock-up (mark, wordmark and tagline) laid out
-            side by side, so the tagline stays legible in a 67px header
-            where the stacked artwork would shrink it away. */}
+        {/* Logo — mark and name as artwork, tagline as real text. Baked
+            into the image the tagline renders under 5px at any height a
+            67px header allows, which is unreadable; as text it stays
+            crisp and can be set to a size that can actually be read. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center"
+          className="flex shrink-0 flex-col items-start gap-[3px]"
           onClick={closeMobileMenu}
         >
           <Image
-            src="/logos/sarzmeenx-horizontal.png"
-            alt="SarzameenX — Your Property, Our Priority"
-            width={938}
+            src="/logos/sarzmeenx-name.png"
+            alt="SarzameenX"
+            width={1128}
             height={240}
             priority
-            className="h-9 w-auto sm:h-10"
+            className="h-[26px] w-auto sm:h-[30px]"
           />
+          <span className="whitespace-nowrap text-[7px] font-semibold uppercase tracking-[0.14em] text-heading/60 sm:text-[8px]">
+            Your Property, Our Priority
+          </span>
         </Link>
 
         {/* Desktop navigation */}
