@@ -299,7 +299,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      subtitle="What we collect, why, and what you can ask us to do about it"
+      description="What we collect, why, and what you can ask us to do about it"
       summary="We collect what we need to run your account, publish your listings and pass on your enquiries. We do not sell your details, and we run no advertising trackers on this site."
       lastUpdated={lastUpdated}
       sections={sections}

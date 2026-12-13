@@ -309,7 +309,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      subtitle="The rules for using the site and for posting listings"
+      description="The rules for using the site and for posting listings"
       summary="We are a marketplace, not a party to your deal. Listings are free. Post only what is true and what is yours to post. Verify a property yourself before you pay anybody anything."
       lastUpdated={lastUpdated}
       sections={sections}

@@ -15,7 +15,8 @@ export type LegalSection = {
 
 type Props = {
   title: string;
-  subtitle: string;
+  /** The line under the title in the banner. */
+  description: string;
   /** The one-paragraph version, shown before the numbered sections. */
   summary: string;
   lastUpdated: string;
@@ -42,7 +43,7 @@ function slug(heading: string): string {
  */
 export default function LegalPage({
   title,
-  subtitle,
+  description,
   summary,
   lastUpdated,
   sections,
@@ -52,8 +53,10 @@ export default function LegalPage({
     <main>
       <PageBanner
         title={title}
-        subtitle={subtitle}
+        description={description}
         crumbs={[{ label: "Home", href: "/" }, { label: title }]}
+        /* The same skyline the services page uses, so the two match. */
+        image="/images/city-lahore-skyline.jpg"
       />
 
       <section className="bg-surface py-10 pb-16">
