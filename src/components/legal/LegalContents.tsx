@@ -18,6 +18,15 @@ type Props = {
 const HEADER_OFFSET = 125;
 
 /**
+ * A few pixels of slack.
+ *
+ * Clicking an entry parks its heading exactly on HEADER_OFFSET, and a
+ * strict comparison then put it a fraction the wrong side of the line —
+ * so the entry just clicked was the one entry that would not light up.
+ */
+const SLACK = 8;
+
+/**
  * The contents list, with the section being read marked as you scroll.
  *
  * Without it a reader halfway down a thirteen-part document has no idea
@@ -47,7 +56,7 @@ export default function LegalContents({ items }: Props) {
       let found = headings[0].id;
 
       for (const el of headings) {
-        if (el.getBoundingClientRect().top <= HEADER_OFFSET) {
+        if (el.getBoundingClientRect().top <= HEADER_OFFSET + SLACK) {
           found = el.id;
         } else {
           break;
@@ -97,6 +106,10 @@ export default function LegalContents({ items }: Props) {
           <li key={id}>
             <a
               href={`#${id}`}
+              /* Mark it at once rather than waiting for the scroll that
+                 follows: the jump is short, and on a section already in
+                 view it does not scroll at all. */
+              onClick={() => setActiveId(id)}
               aria-current={active ? "location" : undefined}
               className={`flex gap-2.5 rounded-md px-2.5 py-[6px] text-[12.5px] leading-snug transition-colors ${
                 active
