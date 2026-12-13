@@ -807,3 +807,21 @@
   color: var(--color-heading, #15351f);
   font-weight: 600;
 }
+
+/*
+ * The legal pages' contents list.
+ *
+ * It is a <details> so that it collapses on a phone, where it would
+ * otherwise push the document off the screen. On a wide screen there is
+ * room for it beside the text and nothing to gain from closing it, so
+ * the toggle is switched off there and the list always shows.
+ */
+@media (min-width: 1024px) {
+  .legal-toc > summary {
+    pointer-events: none;
+  }
+
+  .legal-toc > ol {
+    display: block !important;
+  }
+}

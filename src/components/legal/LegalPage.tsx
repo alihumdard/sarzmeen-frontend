@@ -58,28 +58,37 @@ export default function LegalPage({
       <section className="bg-surface py-10">
         <div className="container-page">
           <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
-            {/* Contents */}
+            {/*
+              * Contents, and the contact card under them.
+              *
+              * The whole column is held to the height of the viewport and
+              * laid out as a flex stack: the list takes what room is left
+              * and scrolls inside itself, so the contact card below it
+              * stays on screen. Capping only the list, as this did at
+              * first, let the two together run past the bottom and the
+              * card was cut off.
+              */}
             <nav
               aria-label="On this page"
-              className="mb-6 lg:sticky lg:top-4 lg:mb-0"
+              className="mb-6 lg:sticky lg:top-4 lg:mb-0 lg:flex lg:max-h-[calc(100vh-2rem)] lg:flex-col lg:gap-4"
             >
               <details
                 open
-                className="group rounded-xl border border-border bg-white lg:open:block"
+                className="legal-toc group min-h-0 rounded-xl border border-border bg-white lg:flex lg:flex-col lg:overflow-hidden"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[12px] font-bold uppercase tracking-wide text-heading lg:cursor-default lg:pb-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[12px] font-bold uppercase tracking-wide text-heading lg:shrink-0 lg:cursor-default lg:pb-2">
                   On this page
                   <span className="text-[16px] font-normal text-muted transition-transform group-open:rotate-180 lg:hidden">
                     ⌄
                   </span>
                 </summary>
 
-                <ol className="max-h-[calc(100vh-9rem)] overflow-y-auto overscroll-contain px-2 pb-3 lg:px-2">
+                <ol className="min-h-0 overflow-y-auto overscroll-contain px-2 pb-3">
                   {sections.map((s, i) => (
                     <li key={s.heading}>
                       <a
                         href={`#${slug(s.heading)}`}
-                        className="flex gap-2.5 rounded-md px-2 py-1.5 text-[12.5px] leading-snug text-muted transition-colors hover:bg-primary-light hover:text-primary"
+                        className="flex gap-2.5 rounded-md px-2 py-[7px] text-[12.5px] leading-snug text-muted transition-colors hover:bg-primary-light hover:text-primary"
                       >
                         <span className="w-4 shrink-0 text-right text-[11px] font-semibold text-primary/60">
                           {i + 1}
@@ -93,7 +102,7 @@ export default function LegalPage({
 
               {/* Contact, so a reader who wants to act does not have to
                   scroll to the end to find out how. */}
-              <div className="mt-4 hidden rounded-xl border border-border bg-white p-4 lg:block">
+              <div className="hidden shrink-0 rounded-xl border border-border bg-white p-4 lg:block">
                 <p className="text-[12px] font-bold uppercase tracking-wide text-heading">
                   Questions?
                 </p>
