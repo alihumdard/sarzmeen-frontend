@@ -317,20 +317,22 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Map */}
-            <div className="relative min-h-[220px] border-t border-border bg-[#edf2ee] lg:min-h-full lg:border-l lg:border-t-0">
-              <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(90deg,rgba(31,122,77,0.12)_1px,transparent_1px),linear-gradient(180deg,rgba(31,122,77,0.12)_1px,transparent_1px)] [background-size:44px_44px]" />
-              <div className="absolute left-[12%] top-[30%] h-1.5 w-[70%] -rotate-3 rounded-full bg-white/80 shadow-sm" />
-              <div className="absolute left-[8%] top-[62%] h-1.5 w-[80%] rotate-2 rounded-full bg-white/80 shadow-sm" />
-
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_25px_rgba(31,122,77,0.34)]">
-                  <LocationPinIcon className="h-6 w-6" />
-                </span>
-                <span className="mt-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-heading shadow-sm">
-                  Al Kabir Town Phase 2
-                </span>
-              </div>
+            {/*
+              * A real map. What stood here was a drawing — a tinted grid
+              * with two white strokes across it and a pin in the middle —
+              * which looked like a map that had failed to load. This is
+              * Google's own embed, which needs no API key, and it pans
+              * and zooms like any other map.
+              */}
+            <div className="relative min-h-[260px] border-t border-border lg:min-h-full lg:border-l lg:border-t-0">
+              <iframe
+                title={`Map showing ${officeAddress}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full"
+                style={{ border: 0 }}
+              />
             </div>
           </div>
         </div>
