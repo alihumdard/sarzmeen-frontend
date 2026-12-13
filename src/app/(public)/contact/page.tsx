@@ -16,6 +16,8 @@ import {
   UsersIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
+import FaqAccordion from "@/components/ui/FaqAccordion";
+import { listPublicFaqs } from "@/lib/api/faqs";
 import {
   contactEmail,
   officeAddress,
@@ -98,35 +100,15 @@ const office = {
   image: "/images/city-1.jpg",
 };
 
-const faqs = [
-  {
-    q: "How can I list my property on SarzameenX?",
-    a: "Create an account, go to \"Add Property\" and fill in your listing details. Our team reviews and publishes it within 24 hours.",
-  },
-  {
-    q: "How long does it take to sell a property?",
-    a: "It varies by location and price, but verified listings on SarzameenX typically get inquiries within the first week.",
-  },
-  {
-    q: "Is there any fee for listing a property?",
-    a: "Basic listings are free. Featured placements have a small fee — details are shown before you confirm.",
-  },
-  {
-    q: "Do you provide property verification?",
-    a: "Yes, our team verifies ownership documents and listing details before a property is marked as Verified.",
-  },
-  {
-    q: "How can I contact customer support?",
-    a: "Use the form on this page, call or WhatsApp us directly, or email contact@sarzameenx.com — we typically reply within a few hours.",
-  },
-  {
-    q: "In which cities is SarzameenX available?",
-    a: "We currently cover Lahore, Islamabad, Karachi, Rawalpindi, Faisalabad and Multan, with more cities being added regularly.",
-  },
-];
 
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  /* From the database, so an edit in the admin panel shows here. The
+     list used to be written out in this file and had drifted: it still
+     offered paid "featured placements", which do not exist, and the old
+     email address. */
+  const faqs = await listPublicFaqs().catch(() => []);
+
   return (
     <main>
       <PageBanner
@@ -346,23 +328,13 @@ export default function ContactPage() {
             Frequently Asked Questions
           </h2>
 
-          <div className="mx-auto mt-7 grid max-w-[980px] gap-3 lg:grid-cols-2">
-            {faqs.map(({ q, a }) => (
-              <details
-                key={q}
-                className="group rounded-md border border-border bg-white px-4 py-3.5"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[13px] font-semibold text-heading marker:content-none">
-                  {q}
-                  <span className="shrink-0 text-primary transition-transform group-open:rotate-180">
-                    ⌄
-                  </span>
-                </summary>
-                <p className="mt-3 text-[12px] leading-relaxed text-muted">
-                  {a}
-                </p>
-              </details>
-            ))}
+          <div className="mx-auto mt-7 max-w-[980px]">
+            <FaqAccordion
+              items={faqs.map((f) => ({
+                question: f.question,
+                answer: f.answer,
+              }))}
+            />
           </div>
         </div>
       </section>

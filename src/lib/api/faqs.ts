@@ -25,3 +25,14 @@ export async function updateFaq(id: string, input: FaqInput): Promise<Faq> {
 export async function deleteFaq(id: string): Promise<void> {
   await api(`/admin/faqs/${id}`, { method: "DELETE" });
 }
+
+/**
+ * The published questions, for the public page.
+ *
+ * Separate from `listFaqs`, which reads the admin endpoint and needs a
+ * session; this one is open and returns only what is published.
+ */
+export async function listPublicFaqs(): Promise<Faq[]> {
+  const res = await api<{ data: Faq[] }>("/faqs");
+  return res.data;
+}
