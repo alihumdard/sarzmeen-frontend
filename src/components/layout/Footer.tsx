@@ -149,7 +149,9 @@ export default function Footer() {
               genuine agents.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            {/* Six to a row, so the ten break 6 + 4 rather than wherever
+                the column happens to run out — which left 8 and 2. */}
+            <div className="mt-4 grid w-fit grid-cols-6 gap-2">
               {socialProfiles.map(({ platform, label, href }) => (
                 <a
                   key={platform}
