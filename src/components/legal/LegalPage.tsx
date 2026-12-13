@@ -70,7 +70,7 @@ export default function LegalPage({
               */}
             <nav
               aria-label="On this page"
-              className="mb-6 lg:sticky lg:top-4 lg:mb-0 lg:max-h-[calc(100vh-2rem)]"
+              className="mb-6 lg:sticky lg:top-[123px] lg:mb-0 lg:max-h-[calc(100vh-139px)]"
             >
               <details
                 open
@@ -131,11 +131,8 @@ export default function LegalPage({
                 </span>
               </div>
 
-              {/* A quiet rule down the side rather than a filled panel:
-                  the summary should read as the opening of the document,
-                  not as a warning pinned to the front of it. */}
-              <div className="mt-6 border-l-2 border-primary/25 pl-4 sm:pl-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary/70">
+              <div className="mt-6 rounded-lg border-l-[3px] border-primary bg-primary-light/40 px-4 py-4 sm:px-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
                   In short
                 </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-heading">
@@ -150,7 +147,7 @@ export default function LegalPage({
                     id={slug(s.heading)}
                     /* Clear of the sticky header when linked to directly.
                        The rule separates sections, so the first has none. */
-                    className="mt-7 scroll-mt-24 border-t border-border/70 pt-7 first:mt-6 first:border-t-0 first:pt-0"
+                    className="mt-7 scroll-mt-[123px] border-t border-border/70 pt-7 first:mt-6 first:border-t-0 first:pt-0"
                   >
                     <h2 className="flex items-baseline gap-2.5 text-[17px] font-bold text-heading">
                       <span className="text-[13px] font-bold text-primary/70">

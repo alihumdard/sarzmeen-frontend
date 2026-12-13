@@ -32,7 +32,9 @@ export default function LegalContents({ items }: Props) {
      */
     const observer = new IntersectionObserver(
       () => {
-        const fromTop = 120;
+        /* Just below the sticky header and ticker, which stand 107px
+           tall together. */
+        const fromTop = 140;
         let current = headings[0].id;
 
         for (const el of headings) {
@@ -45,7 +47,7 @@ export default function LegalContents({ items }: Props) {
 
         setActiveId(current);
       },
-      { rootMargin: "-100px 0px -60% 0px", threshold: [0, 1] },
+      { rootMargin: "-130px 0px -60% 0px", threshold: [0, 1] },
     );
 
     headings.forEach((el) => observer.observe(el));
