@@ -7,56 +7,82 @@ type Props = {
   items: { id: string; heading: string }[];
 };
 
+/** Below the sticky header (67px) and the news ticker (40px) above it. */
+const HEADER_OFFSET = 130;
+
 /**
  * The contents list, with the section being read marked as you scroll.
  *
- * Without it a reader halfway down a thirteen-part policy has no idea
- * where they are. An IntersectionObserver watches the headings and the
- * last one to cross the top of the viewport wins, which is what a reader
- * would call "the section I am in".
+ * Without it a reader halfway down a thirteen-part document has no idea
+ * where they are.
+ *
+ * This listens to the scroll rather than using an IntersectionObserver.
+ * The observer only fires when a heading crosses its band, so scrolling
+ * on through a long section — past the point where the next heading had
+ * already entered and left — left the previous entry marked, one behind
+ * where the reader actually was.
  */
 export default function LegalContents({ items }: Props) {
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
 
   useEffect(() => {
-    const headings = items
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const ids = items.map((i) => i.id);
 
-    if (headings.length === 0) return;
+    function current(): string {
+      const headings = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-    /*
-     * The band runs from just under the sticky header to a little above
-     * the fold, so a section counts as current while its start sits in
-     * the part of the screen the reader is actually looking at.
-     */
-    const observer = new IntersectionObserver(
-      () => {
-        /* Just below the sticky header and ticker, which stand 107px
-           tall together. */
-        const fromTop = 140;
-        let current = headings[0].id;
+      if (headings.length === 0) return ids[0] ?? "";
 
-        for (const el of headings) {
-          if (el.getBoundingClientRect().top <= fromTop) {
-            current = el.id;
-          } else {
-            break;
-          }
+      /* The last heading whose top has passed under the header is the
+         section being read. */
+      let found = headings[0].id;
+
+      for (const el of headings) {
+        if (el.getBoundingClientRect().top <= HEADER_OFFSET) {
+          found = el.id;
+        } else {
+          break;
         }
+      }
 
-        setActiveId(current);
-      },
-      { rootMargin: "-130px 0px -60% 0px", threshold: [0, 1] },
-    );
+      /* At the very bottom the last section may be too short to reach
+         the line, so the final entry would never light up. */
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
 
-    headings.forEach((el) => observer.observe(el));
+      return atBottom ? headings[headings.length - 1].id : found;
+    }
 
-    return () => observer.disconnect();
+    /* One read per frame: scroll fires far faster than the page paints. */
+    let queued = false;
+
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+
+      requestAnimationFrame(() => {
+        queued = false;
+        setActiveId(current());
+      });
+    }
+
+    /* The first read goes through the same frame as the rest, rather
+       than setting state while the effect is still running. */
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [items]);
 
   return (
-    <ol className="min-h-0 overflow-y-auto overscroll-contain px-2.5 pb-3">
+    <ol className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2">
       {items.map(({ id, heading }, i) => {
         const active = id === activeId;
 
