@@ -56,7 +56,7 @@ export default function LegalPage({
         crumbs={[{ label: "Home", href: "/" }, { label: title }]}
       />
 
-      <section className="bg-surface py-10">
+      <section className="bg-surface py-10 pb-16">
         <div className="container-page">
           <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
             {/*
@@ -70,11 +70,11 @@ export default function LegalPage({
               */}
             <nav
               aria-label="On this page"
-              className="mb-6 lg:sticky lg:top-[119px] lg:mb-0 lg:max-h-[calc(100vh-135px)]"
+              className="mb-6 lg:sticky lg:top-[119px] lg:mb-0 lg:max-h-[calc(100vh-151px)]"
             >
               <details
                 open
-                className="legal-toc group flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-white lg:max-h-[inherit]"
+                className="legal-toc group flex min-h-0 flex-col overflow-hidden rounded-xl border border-border border-l-[3px] border-l-primary bg-white lg:max-h-[inherit]"
               >
                 <summary className="flex shrink-0 cursor-pointer list-none items-center justify-between border-b border-border/70 px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] text-heading lg:cursor-default">
                   On this page
