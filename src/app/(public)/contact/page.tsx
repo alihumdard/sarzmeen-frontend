@@ -91,14 +91,12 @@ const reasons = [
  * Karachi and Rawalpindi among them — with invented street addresses and
  * phone numbers one digit apart, which would have sent callers nowhere.
  */
-const offices = [
-  {
-    city: "Lahore Office",
-    addressLines: officeAddressLines,
-    phone: phoneDisplay,
-    image: "/images/city-1.jpg",
-  },
-];
+const office = {
+  city: "Lahore Office",
+  addressLines: officeAddressLines,
+  phone: phoneDisplay,
+  image: "/images/city-1.jpg",
+};
 
 const faqs = [
   {
@@ -243,7 +241,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Our Offices */}
+      {/* Our Office */}
       <section className="bg-white pb-10">
         <div className="container-page">
           <div className="text-center">
@@ -255,96 +253,89 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* One card, so it sits centred at a readable width rather than
-              stretched across a four-column grid built for four offices. */}
-          <div className="mx-auto mt-7 grid max-w-[320px] gap-5">
-            {offices.map((office) => (
-              <article
-                key={office.city}
-                className="overflow-hidden rounded-lg border border-border bg-white"
-              >
-                <div className="relative h-28">
-                  <Image
-                    src={office.image}
-                    alt={office.city}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.3)_100%)]" />
-                </div>
-                <div className="p-4">
-                  <h3 className="text-[14px] font-bold text-heading">
-                    {office.city}
-                  </h3>
-                  <p className="mt-2 flex gap-2 text-[12px] leading-relaxed text-muted">
-                    <LocationPinIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>
-                      {office.addressLines.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </span>
-                  </p>
-                  <p className="mt-2 flex items-center gap-2 text-[12px] text-muted">
-                    <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    {office.phone}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          {/*
+            * One office, shown once. The page used to carry a card and a
+            * map panel that repeated the same address a few hundred pixels
+            * apart, and with three of the four offices gone the lone card
+            * sat marooned in the middle of the row. Details and map are
+            * now two halves of the same block.
+            */}
+          <div className="mt-7 overflow-hidden rounded-xl border border-border bg-white lg:grid lg:grid-cols-[minmax(0,1fr)_1.25fr]">
+            {/* Details */}
+            <div className="flex flex-col">
+              <div className="relative h-40 lg:h-44">
+                <Image
+                  src={office.image}
+                  alt={office.city}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_45%,rgba(0,0,0,0.45)_100%)]" />
+                <h3 className="absolute bottom-3 left-5 text-[16px] font-bold text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
+                  {office.city}
+                </h3>
+              </div>
 
-          {/* Head office map */}
-          <section className="relative mt-6 overflow-hidden rounded-lg border border-border bg-white">
-            <div className="relative h-[230px] bg-[#edf2ee]">
+              <div className="flex flex-1 flex-col gap-4 p-5">
+                <p className="flex gap-2.5 text-[13px] leading-relaxed text-muted">
+                  <LocationPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>
+                    {office.addressLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </p>
+
+                <a
+                  href={`tel:+${phoneDigits}`}
+                  className="flex items-center gap-2.5 text-[13px] text-muted transition-colors hover:text-primary"
+                >
+                  <PhoneIcon className="h-4 w-4 shrink-0 text-primary" />
+                  {office.phone}
+                </a>
+
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="flex items-center gap-2.5 text-[13px] text-muted transition-colors hover:text-primary"
+                >
+                  <EnvelopeIcon className="h-4 w-4 shrink-0 text-primary" />
+                  {contactEmail}
+                </a>
+
+                <Link
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primary-dark"
+                >
+                  Get Directions
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Map */}
+            <div className="relative min-h-[220px] border-t border-border bg-[#edf2ee] lg:min-h-full lg:border-l lg:border-t-0">
               <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(90deg,rgba(31,122,77,0.12)_1px,transparent_1px),linear-gradient(180deg,rgba(31,122,77,0.12)_1px,transparent_1px)] [background-size:44px_44px]" />
               <div className="absolute left-[12%] top-[30%] h-1.5 w-[70%] -rotate-3 rounded-full bg-white/80 shadow-sm" />
               <div className="absolute left-[8%] top-[62%] h-1.5 w-[80%] rotate-2 rounded-full bg-white/80 shadow-sm" />
-              <div className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_25px_rgba(31,122,77,0.34)]">
-                <LocationPinIcon className="h-6 w-6" />
-              </div>
 
-              {/* Zoom controls */}
-              <div className="absolute bottom-4 right-4 flex flex-col overflow-hidden rounded-md border border-border bg-white shadow-sm">
-                <button
-                  type="button"
-                  aria-label="Zoom in"
-                  className="flex h-8 w-8 items-center justify-center border-b border-border text-heading transition-colors hover:bg-surface"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  aria-label="Zoom out"
-                  className="flex h-8 w-8 items-center justify-center text-heading transition-colors hover:bg-surface"
-                >
-                  −
-                </button>
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_25px_rgba(31,122,77,0.34)]">
+                  <LocationPinIcon className="h-6 w-6" />
+                </span>
+                <span className="mt-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-heading shadow-sm">
+                  Al Kabir Town Phase 2
+                </span>
               </div>
             </div>
-
-            <div className="absolute left-4 top-4 max-w-[260px] rounded-lg bg-white p-4 shadow-[0_10px_26px_rgba(15,35,28,0.14)]">
-              <h3 className="text-[13px] font-bold text-heading">
-                SarzameenX Head Office
-              </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                {officeAddress}
-              </p>
-              <Link
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-md border border-primary px-3 py-2 text-[12px] font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
-              >
-                Get Directions
-                <ArrowRightIcon className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </section>
+          </div>
         </div>
       </section>
+
 
       {/* FAQs */}
       <section className="bg-white pb-10">
