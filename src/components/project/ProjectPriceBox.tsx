@@ -4,7 +4,7 @@ import {
   PhoneIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
-import { whatsappNumber } from "@/constants/navigation";
+import { whatsappNumber } from "@/constants/contact";
 import type { ProjectDetail } from "@/types/project";
 
 type ProjectPriceBoxProps = {

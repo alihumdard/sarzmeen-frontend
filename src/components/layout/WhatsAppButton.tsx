@@ -1,5 +1,5 @@
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { whatsappNumber } from "@/constants/navigation";
+import { whatsappNumber } from "@/constants/contact";
 
 /**
  * Floating WhatsApp contact button, fixed to the bottom-right of every page.

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import AddPropertyForm from "@/components/property/AddPropertyForm";
 import PageBanner from "@/components/layout/PageBanner";
 import { ShieldCheckIcon, SupportIcon, UsersIcon } from "@/components/ui/Icons";
+import { phoneDigits, phoneDisplay } from "@/constants/contact";
 
 export const metadata: Metadata = {
   title: "List Your Property",
@@ -83,10 +84,10 @@ export default function AddPropertyPage() {
                 Our team can list your property for you over a quick call.
               </p>
               <a
-                href="tel:+923001234567"
+                href={`tel:+${phoneDigits}`}
                 className="mt-4 inline-flex items-center justify-center rounded-md bg-white px-5 py-2.5 text-[13px] font-semibold text-primary transition-colors hover:bg-primary-light"
               >
-                Call +92 300 1234567
+                Call {phoneDisplay}
               </a>
             </div>
           </aside>

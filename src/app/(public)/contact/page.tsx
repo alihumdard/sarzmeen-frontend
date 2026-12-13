@@ -4,21 +4,27 @@ import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import PageBanner from "@/components/layout/PageBanner";
 import StayUpdatedStrip from "@/components/layout/StayUpdatedStrip";
+import SocialIcon from "@/components/layout/SocialIcon";
 import {
   ArrowRightIcon,
   CheckIcon,
   EnvelopeIcon,
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
   LocationPinIcon,
   PhoneIcon,
   ShieldCheckIcon,
   SupportIcon,
   UsersIcon,
   WhatsAppIcon,
-  YouTubeIcon,
 } from "@/components/ui/Icons";
+import {
+  contactEmail,
+  officeAddress,
+  officeAddressLines,
+  phoneDigits,
+  phoneDisplay,
+  socialProfiles,
+  whatsappNumber,
+} from "@/constants/contact";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -30,38 +36,31 @@ const contactChannels = [
   {
     Icon: PhoneIcon,
     title: "Call Us",
-    value: "+92 300 1234567",
+    value: phoneDisplay,
     detail: "Mon - Sat: 9:00 AM - 7:00 PM",
-    href: "tel:+923001234567",
+    href: `tel:+${phoneDigits}`,
   },
   {
     Icon: WhatsAppIcon,
     title: "WhatsApp",
-    value: "+92 300 1234567",
+    value: phoneDisplay,
     detail: "We reply quickly",
-    href: "https://wa.me/923001234567",
+    href: `https://wa.me/${whatsappNumber}`,
   },
   {
     Icon: EnvelopeIcon,
     title: "Email Us",
-    value: "info@sarzameen.com",
+    value: contactEmail,
     detail: "We'll respond within 24 hours",
-    href: "mailto:info@sarzameen.com",
+    href: `mailto:${contactEmail}`,
   },
-{
-  Icon: LocationPinIcon,
-  title: "Our Location",
-  value: "Lahore, Punjab, Pakistan",
-  detail: "Serving clients across Lahore",
-  href: "https://www.google.com/maps/search/?api=1&query=31.5204,74.3587",
-},
-];
-
-const socialLinks = [
-  { Icon: FacebookIcon, label: "Facebook", href: "#" },
-  { Icon: InstagramIcon, label: "Instagram", href: "#" },
-  { Icon: LinkedInIcon, label: "LinkedIn", href: "#" },
-  { Icon: YouTubeIcon, label: "YouTube", href: "#" },
+  {
+    Icon: LocationPinIcon,
+    title: "Our Location",
+    value: "Al Kabir Town Phase 2, Lahore",
+    detail: "Raiwind Road",
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`,
+  },
 ];
 
 const reasons = [
@@ -87,30 +86,17 @@ const reasons = [
   },
 ];
 
+/*
+ * One office, the real one. The page previously listed four — Islamabad,
+ * Karachi and Rawalpindi among them — with invented street addresses and
+ * phone numbers one digit apart, which would have sent callers nowhere.
+ */
 const offices = [
   {
     city: "Lahore Office",
-    addressLines: ["123 Main Boulevard,", "Lahore, Punjab"],
-    phone: "+92 300 1234567",
+    addressLines: officeAddressLines,
+    phone: phoneDisplay,
     image: "/images/city-1.jpg",
-  },
-  {
-    city: "Islamabad Office",
-    addressLines: ["456 Blue Area,", "Islamabad Capital"],
-    phone: "+92 300 1234568",
-    image: "/images/project-1.jpg",
-  },
-  {
-    city: "Karachi Office",
-    addressLines: ["789 Clifton, Block 5,", "Karachi, Sindh"],
-    phone: "+92 300 1234569",
-    image: "/images/interior-1.jpg",
-  },
-  {
-    city: "Rawalpindi Office",
-    addressLines: ["101 Commercial Road,", "Rawalpindi, Punjab"],
-    phone: "+92 300 1234570",
-    image: "/images/property-1.jpg",
   },
 ];
 
@@ -133,7 +119,7 @@ const faqs = [
   },
   {
     q: "How can I contact customer support?",
-    a: "Use the form on this page, call or WhatsApp us directly, or email info@sarzameen.com — we typically reply within a few hours.",
+    a: "Use the form on this page, call or WhatsApp us directly, or email contact@sarzameenx.com — we typically reply within a few hours.",
   },
   {
     q: "In which cities is SarzameenX available?",
@@ -213,15 +199,17 @@ export default function ContactPage() {
               <div className="mt-7 border-t border-border pt-5">
                 <p className="text-[13px] font-bold text-heading">Follow Us</p>
                 <div className="mt-3 flex gap-2.5">
-                  {socialLinks.map(({ Icon, label, href }) => (
-                    <Link
-                      key={label}
+                  {socialProfiles.map(({ platform, label, href }) => (
+                    <a
+                      key={platform}
                       href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={label}
                       className="flex h-9 w-9 items-center justify-center rounded-full bg-primary transition-colors hover:bg-primary-dark"
                     >
-                      <Icon className="h-4 w-4 text-white" />
-                    </Link>
+                      <SocialIcon platform={platform} className="h-4 w-4 text-white" />
+                    </a>
                   ))}
                 </div>
               </div>
@@ -260,14 +248,16 @@ export default function ContactPage() {
         <div className="container-page">
           <div className="text-center">
             <h2 className="text-[22px] font-bold text-heading">
-              Our Offices
+              Visit Our Office
             </h2>
             <p className="mt-1.5 text-[13px] text-muted">
-              Visit our offices in major cities across Pakistan.
+              Come and see us in Lahore, or call ahead to arrange a time.
             </p>
           </div>
 
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* One card, so it sits centred at a readable width rather than
+              stretched across a four-column grid built for four offices. */}
+          <div className="mx-auto mt-7 grid max-w-[320px] gap-5">
             {offices.map((office) => (
               <article
                 key={office.city}
@@ -340,10 +330,10 @@ export default function ContactPage() {
                 SarzameenX Head Office
               </h3>
               <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                123 Main Boulevard, Lahore, Punjab, Pakistan
+                {officeAddress}
               </p>
               <Link
-                href="https://maps.google.com/?q=123%20Main%20Boulevard%20Lahore"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-2 rounded-md border border-primary px-3 py-2 text-[12px] font-semibold text-primary transition-colors hover:bg-primary hover:text-white"

@@ -6,14 +6,18 @@ import { useState } from "react";
 import {
   ChevronRightIcon,
   EnvelopeIcon,
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
   LocationPinIcon,
   PhoneIcon,
   SendIcon,
-  YouTubeIcon,
 } from "@/components/ui/Icons";
+import SocialIcon from "@/components/layout/SocialIcon";
+import {
+  contactEmail,
+  officeAddressLines,
+  phoneDigits,
+  phoneDisplay,
+  primarySocialProfiles,
+} from "@/constants/contact";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -37,12 +41,6 @@ const areaLinks = [
   { label: "Gulberg", href: "/properties?area=gulberg" },
 ];
 
-const socialLinks = [
-  { label: "Facebook", href: "https://facebook.com", Icon: FacebookIcon },
-  { label: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
-  { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedInIcon },
-  { label: "YouTube", href: "https://youtube.com", Icon: YouTubeIcon },
-];
 
 /** Small link column shared by Quick Links / Properties / Areas. */
 function LinkColumn({
@@ -152,16 +150,16 @@ export default function Footer() {
             </p>
 
             <div className="mt-4 flex items-center gap-2">
-              {socialLinks.map(({ label, href, Icon }) => (
+              {primarySocialProfiles.map(({ platform, label, href }) => (
                 <a
-                  key={label}
+                  key={platform}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
                   className="flex h-8 w-8 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-primary"
                 >
-                  <Icon className="h-4 w-4" />
+                  <SocialIcon platform={platform} className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -186,20 +184,29 @@ export default function Footer() {
             </h3>
 
             <div className="mt-4 flex flex-col gap-2.5 text-[13px] text-white/65">
-              <p className="flex items-center gap-2">
+              <a
+                href={`tel:+${phoneDigits}`}
+                className="flex items-center gap-2 transition-colors hover:text-primary-light"
+              >
                 <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-primary-light" />
-                +92 300 1234567
-              </p>
-              <p className="flex items-center gap-2">
+                {phoneDisplay}
+              </a>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="flex items-center gap-2 transition-colors hover:text-primary-light"
+              >
                 <EnvelopeIcon className="h-3.5 w-3.5 shrink-0 text-primary-light" />
-                info@sarzmeen.com
-              </p>
+                {contactEmail}
+              </a>
               <p className="flex items-start gap-2">
                 <LocationPinIcon className="h-3.5 w-3.5 shrink-0 text-primary-light" />
                 <span>
-                  123 Main Boulevard, Lahore,
-                  <br />
-                  Pakistan
+                  {officeAddressLines.map((line, i) => (
+                    <span key={line}>
+                      {line}
+                      {i < officeAddressLines.length - 1 && <br />}
+                    </span>
+                  ))}
                 </span>
               </p>
             </div>

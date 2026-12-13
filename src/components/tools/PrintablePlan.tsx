@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/constants/contact";
 import {
   areaUnit,
   buildDatedSchedule,
@@ -224,7 +225,7 @@ export default function PrintablePlan({
 
       <footer className="pp-foot">
         <span>SarzameenX — Pakistan&apos;s trusted property marketplace</span>
-        <span>sarzameenx.com · info@sarzameen.com</span>
+        <span>sarzameenx.com · {contactEmail}</span>
       </footer>
     </div>
   );

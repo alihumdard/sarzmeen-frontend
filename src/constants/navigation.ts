@@ -71,6 +71,3 @@ export const mainNavigation: NavItem[] = [
     ],
   },
 ];
-
-/** Sales/support number used by the floating WhatsApp button. */
-export const whatsappNumber = "923001234567";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { submitSocietyMap } from "@/lib/api/societyMaps";
-import { whatsappNumber } from "@/constants/navigation";
+import { whatsappNumber } from "@/constants/contact";
 
 const field =
   "h-11 w-full rounded-xl border border-border bg-white px-3.5 text-[13px] text-heading outline-none transition-colors focus:border-primary";
