@@ -7,8 +7,15 @@ type Props = {
   items: { id: string; heading: string }[];
 };
 
-/** Below the sticky header (67px) and the news ticker (40px) above it. */
-const HEADER_OFFSET = 130;
+/**
+ * The line a heading has to cross to count as the section being read.
+ *
+ * The sticky header is 67px and the ticker below it another 40, so
+ * anything above 107 is hidden behind them. A little past that, so the
+ * highlight moves once the heading is properly in view rather than the
+ * instant it clears the chrome.
+ */
+const HEADER_OFFSET = 125;
 
 /**
  * The contents list, with the section being read marked as you scroll.
@@ -82,7 +89,7 @@ export default function LegalContents({ items }: Props) {
   }, [items]);
 
   return (
-    <ol className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2">
+    <ol className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-1.5">
       {items.map(({ id, heading }, i) => {
         const active = id === activeId;
 
@@ -91,7 +98,7 @@ export default function LegalContents({ items }: Props) {
             <a
               href={`#${id}`}
               aria-current={active ? "location" : undefined}
-              className={`flex gap-2.5 rounded-md px-2.5 py-[7px] text-[12.5px] leading-snug transition-colors ${
+              className={`flex gap-2.5 rounded-md px-2.5 py-[6px] text-[12.5px] leading-snug transition-colors ${
                 active
                   ? "bg-primary-light font-semibold text-primary"
                   : "text-muted hover:bg-surface hover:text-heading"

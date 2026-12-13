@@ -70,13 +70,13 @@ export default function LegalPage({
               */}
             <nav
               aria-label="On this page"
-              className="mb-6 lg:sticky lg:top-[119px] lg:mb-0 lg:max-h-[calc(100vh-151px)]"
+              className="mb-6 lg:sticky lg:top-[119px] lg:mb-0 lg:max-h-[calc(100vh-135px)]"
             >
               <details
                 open
                 className="legal-toc group flex min-h-0 flex-col overflow-hidden rounded-xl border border-border border-l-[3px] border-l-primary bg-white lg:max-h-[inherit]"
               >
-                <summary className="flex shrink-0 cursor-pointer list-none items-center justify-between border-b border-border/70 px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] text-heading lg:cursor-default">
+                <summary className="flex shrink-0 cursor-pointer list-none items-center justify-between border-b border-border/70 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-heading lg:cursor-default">
                   On this page
                   <span className="text-[15px] font-normal text-muted transition-transform group-open:rotate-180 lg:hidden">
                     ⌄
@@ -144,12 +144,17 @@ export default function LegalPage({
                 {sections.map((s, i) => (
                   <section
                     key={s.heading}
-                    id={slug(s.heading)}
-                    /* Clear of the sticky header when linked to directly.
-                       The rule separates sections, so the first has none. */
-                    className="mt-7 scroll-mt-[130px] border-t border-border/70 pt-7 first:mt-6 first:border-t-0 first:pt-0"
+                    /* The rule separates sections, so the first has none. */
+                    className="mt-7 border-t border-border/70 pt-7 first:mt-6 first:border-t-0 first:pt-0"
                   >
-                    <h2 className="flex items-baseline gap-2.5 text-[17px] font-bold text-heading">
+                    {/* The id sits on the heading, not the section: the
+                        section starts 28px of padding above it, so a
+                        contents list measuring the section marked the next
+                        one current while its heading was still off screen. */}
+                    <h2
+                      id={slug(s.heading)}
+                      className="flex scroll-mt-[125px] items-baseline gap-2.5 text-[17px] font-bold text-heading"
+                    >
                       <span className="text-[13px] font-bold text-primary/70">
                         {String(i + 1).padStart(2, "0")}
                       </span>
