@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageBanner from "@/components/layout/PageBanner";
+import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { contactEmail, officeAddress, phoneDisplay } from "@/constants/contact";
 
 export const metadata: Metadata = {
@@ -18,12 +18,7 @@ export const metadata: Metadata = {
 
 const lastUpdated = "13 December 2026";
 
-type Section = {
-  heading: string;
-  body: React.ReactNode;
-};
-
-const sections: Section[] = [
+const sections: LegalSection[] = [
   {
     heading: "Agreeing to these terms",
     body: (
@@ -312,56 +307,18 @@ const sections: Section[] = [
 
 export default function TermsPage() {
   return (
-    <main>
-      <PageBanner
-        title="Terms & Conditions"
-        subtitle="The rules for using the site and for posting listings"
-        crumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
-      />
-
-      <section className="bg-white py-10">
-        <div className="container-page">
-          <div className="mx-auto max-w-[760px]">
-            <p className="text-[13px] text-muted">
-              Last updated: {lastUpdated}
-            </p>
-
-            <div className="mt-6 rounded-lg border border-primary/15 bg-primary-light/40 p-5">
-              <p className="text-[14px] leading-relaxed text-heading">
-                The short version: we are a marketplace, not a party to your
-                deal. Listings are free. Post only what is true and what is
-                yours to post. Verify a property yourself before you pay
-                anybody anything.
-              </p>
-            </div>
-
-            <div className="legal-prose mt-8">
-              {sections.map(({ heading, body }, i) => (
-                <section key={heading} className="mt-8 first:mt-0">
-                  <h2 className="text-[18px] font-bold text-heading">
-                    {i + 1}. {heading}
-                  </h2>
-                  <div className="mt-3">{body}</div>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-lg border border-border bg-surface p-5">
-              <p className="text-[13px] leading-relaxed text-muted">
-                See also our{" "}
-                <Link
-                  href="/privacy"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  Privacy Policy
-                </Link>
-                , which covers what we collect and what you can ask us to do
-                about it.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalPage
+      title="Terms & Conditions"
+      subtitle="The rules for using the site and for posting listings"
+      summary="We are a marketplace, not a party to your deal. Listings are free. Post only what is true and what is yours to post. Verify a property yourself before you pay anybody anything."
+      lastUpdated={lastUpdated}
+      sections={sections}
+      sibling={{
+        href: "/privacy",
+        label: "Read the Policy",
+        blurb:
+          "Our Privacy Policy covers what we collect and what you can ask us to do about it.",
+      }}
+    />
   );
 }

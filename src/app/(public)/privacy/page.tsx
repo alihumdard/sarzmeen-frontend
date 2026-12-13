@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PageBanner from "@/components/layout/PageBanner";
+import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { contactEmail, officeAddress, phoneDisplay } from "@/constants/contact";
 
 export const metadata: Metadata = {
@@ -19,12 +18,7 @@ export const metadata: Metadata = {
 
 const lastUpdated = "13 December 2026";
 
-type Section = {
-  heading: string;
-  body: React.ReactNode;
-};
-
-const sections: Section[] = [
+const sections: LegalSection[] = [
   {
     heading: "Who we are",
     body: (
@@ -303,58 +297,18 @@ const sections: Section[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main>
-      <PageBanner
-        title="Privacy Policy"
-        subtitle="What we collect, why, and what you can ask us to do about it"
-        crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
-      />
-
-      <section className="bg-white py-10">
-        <div className="container-page">
-          <div className="mx-auto max-w-[760px]">
-            <p className="text-[13px] text-muted">
-              Last updated: {lastUpdated}
-            </p>
-
-            <div className="mt-6 rounded-lg border border-primary/15 bg-primary-light/40 p-5">
-              <p className="text-[14px] leading-relaxed text-heading">
-                The short version: we collect what we need to run your account,
-                publish your listings and pass on your enquiries. We do not
-                sell your details, and we do not run advertising trackers on
-                this site.
-              </p>
-            </div>
-
-            {/* The prose styles are set here rather than through a plugin,
-                which the project does not carry. */}
-            <div className="legal-prose mt-8">
-              {sections.map(({ heading, body }, i) => (
-                <section key={heading} className="mt-8 first:mt-0">
-                  <h2 className="text-[18px] font-bold text-heading">
-                    {i + 1}. {heading}
-                  </h2>
-                  <div className="mt-3">{body}</div>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-lg border border-border bg-surface p-5">
-              <p className="text-[13px] leading-relaxed text-muted">
-                See also our{" "}
-                <Link
-                  href="/terms"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  Terms &amp; Conditions
-                </Link>
-                , which cover the rules for using the site and for posting
-                listings.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalPage
+      title="Privacy Policy"
+      subtitle="What we collect, why, and what you can ask us to do about it"
+      summary="We collect what we need to run your account, publish your listings and pass on your enquiries. We do not sell your details, and we run no advertising trackers on this site."
+      lastUpdated={lastUpdated}
+      sections={sections}
+      sibling={{
+        href: "/terms",
+        label: "Read the Terms",
+        blurb:
+          "Our Terms & Conditions cover the rules for using the site and for posting listings.",
+      }}
+    />
   );
 }
