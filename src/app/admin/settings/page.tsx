@@ -334,6 +334,24 @@ function AppearanceTab({ values, set }: TabProps) {
           <AdminFormField label="YouTube" name="youtubeUrl">
             <input id="youtubeUrl" value={str(values.youtubeUrl)} onChange={(e) => set("youtubeUrl", e.target.value)} className={adminInputClass} />
           </AdminFormField>
+          <AdminFormField label="TikTok" name="tiktokUrl">
+            <input id="tiktokUrl" value={str(values.tiktokUrl)} onChange={(e) => set("tiktokUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
+          <AdminFormField label="X (Twitter)" name="xUrl">
+            <input id="xUrl" value={str(values.xUrl)} onChange={(e) => set("xUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
+          <AdminFormField label="Pinterest" name="pinterestUrl">
+            <input id="pinterestUrl" value={str(values.pinterestUrl)} onChange={(e) => set("pinterestUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
+          <AdminFormField label="Threads" name="threadsUrl">
+            <input id="threadsUrl" value={str(values.threadsUrl)} onChange={(e) => set("threadsUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
+          <AdminFormField label="Quora" name="quoraUrl">
+            <input id="quoraUrl" value={str(values.quoraUrl)} onChange={(e) => set("quoraUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
+          <AdminFormField label="Reddit" name="redditUrl">
+            <input id="redditUrl" value={str(values.redditUrl)} onChange={(e) => set("redditUrl", e.target.value)} className={adminInputClass} />
+          </AdminFormField>
         </div>
       </div>
     </div>

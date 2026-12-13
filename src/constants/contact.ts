@@ -43,25 +43,17 @@ export type SocialLink = {
   platform: SocialPlatform;
   label: string;
   href: string;
-  /**
-   * Shown in the footer's icon row. The rest are reachable from the
-   * contact page, so a row of ten icons does not crowd out the address
-   * beside it.
-   */
-  primary?: boolean;
 };
 
 export const socialProfiles: SocialLink[] = [
-  { platform: "facebook",  label: "Facebook",  href: "https://www.facebook.com/sarzameenx/",       primary: true },
-  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/sarzameenx/",      primary: true },
-  { platform: "youtube",   label: "YouTube",   href: "https://www.youtube.com/@Sarzameenx/",       primary: true },
-  { platform: "tiktok",    label: "TikTok",    href: "https://www.tiktok.com/@sarzameenx",         primary: true },
-  { platform: "linkedin",  label: "LinkedIn",  href: "https://www.linkedin.com/company/sarzameenx/", primary: true },
-  { platform: "x",         label: "X",         href: "https://x.com/sarzameenx",                   primary: true },
+  { platform: "facebook",  label: "Facebook",  href: "https://www.facebook.com/sarzameenx/" },
+  { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/sarzameenx/" },
+  { platform: "youtube",   label: "YouTube",   href: "https://www.youtube.com/@Sarzameenx/" },
+  { platform: "tiktok",    label: "TikTok",    href: "https://www.tiktok.com/@sarzameenx" },
+  { platform: "linkedin",  label: "LinkedIn",  href: "https://www.linkedin.com/company/sarzameenx/" },
+  { platform: "x",         label: "X",         href: "https://x.com/sarzameenx" },
   { platform: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/sarzameenx/" },
   { platform: "threads",   label: "Threads",   href: "https://www.threads.com/@sarzameenx" },
   { platform: "quora",     label: "Quora",     href: "https://www.quora.com/profile/Sarzameen-X" },
   { platform: "reddit",    label: "Reddit",    href: "https://www.reddit.com/user/sarzameenx/" },
 ];
-
-export const primarySocialProfiles = socialProfiles.filter((s) => s.primary);

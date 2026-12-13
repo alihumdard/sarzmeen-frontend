@@ -198,7 +198,7 @@ export default function ContactPage() {
 
               <div className="mt-7 border-t border-border pt-5">
                 <p className="text-[13px] font-bold text-heading">Follow Us</p>
-                <div className="mt-3 flex gap-2.5">
+                <div className="mt-3 flex flex-wrap gap-2.5">
                   {socialProfiles.map(({ platform, label, href }) => (
                     <a
                       key={platform}

@@ -16,7 +16,7 @@ import {
   officeAddressLines,
   phoneDigits,
   phoneDisplay,
-  primarySocialProfiles,
+  socialProfiles,
 } from "@/constants/contact";
 
 const quickLinks = [
@@ -149,8 +149,8 @@ export default function Footer() {
               genuine agents.
             </p>
 
-            <div className="mt-4 flex items-center gap-2">
-              {primarySocialProfiles.map(({ platform, label, href }) => (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {socialProfiles.map(({ platform, label, href }) => (
                 <a
                   key={platform}
                   href={href}
