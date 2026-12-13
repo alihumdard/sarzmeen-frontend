@@ -821,7 +821,14 @@
     pointer-events: none;
   }
 
-  .legal-toc > ol {
+  /* Everything after the summary — the list and the contact block. */
+  .legal-toc > ol,
+  .legal-toc > div {
     display: block !important;
+  }
+
+  .legal-toc > ol {
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }

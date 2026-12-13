@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LegalContents from "@/components/legal/LegalContents";
 import PageBanner from "@/components/layout/PageBanner";
 import { contactEmail, officeAddress, phoneDisplay } from "@/constants/contact";
 import {
@@ -59,74 +60,64 @@ export default function LegalPage({
         <div className="container-page">
           <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-8">
             {/*
-              * Contents, and the contact card under them.
+              * Contents and contact, in one card.
               *
-              * The whole column is held to the height of the viewport and
-              * laid out as a flex stack: the list takes what room is left
-              * and scrolls inside itself, so the contact card below it
-              * stays on screen. Capping only the list, as this did at
-              * first, let the two together run past the bottom and the
-              * card was cut off.
+              * The column is held to the viewport and laid out as a flex
+              * stack: the list takes what room is left and scrolls inside
+              * itself, so the contact details below stay on screen.
+              * Capping only the list, as this did at first, let the two
+              * together run past the bottom and the contact was cut off.
               */}
             <nav
               aria-label="On this page"
-              className="mb-6 lg:sticky lg:top-4 lg:mb-0 lg:flex lg:max-h-[calc(100vh-2rem)] lg:flex-col lg:gap-4"
+              className="mb-6 lg:sticky lg:top-4 lg:mb-0 lg:max-h-[calc(100vh-2rem)]"
             >
               <details
                 open
-                className="legal-toc group min-h-0 rounded-xl border border-border bg-white lg:flex lg:flex-col lg:overflow-hidden"
+                className="legal-toc group flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-white lg:max-h-[inherit]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[12px] font-bold uppercase tracking-wide text-heading lg:shrink-0 lg:cursor-default lg:pb-2">
+                <summary className="flex shrink-0 cursor-pointer list-none items-center justify-between border-b border-border/70 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-heading lg:cursor-default">
                   On this page
-                  <span className="text-[16px] font-normal text-muted transition-transform group-open:rotate-180 lg:hidden">
+                  <span className="text-[15px] font-normal text-muted transition-transform group-open:rotate-180 lg:hidden">
                     ⌄
                   </span>
                 </summary>
 
-                <ol className="min-h-0 overflow-y-auto overscroll-contain px-2 pb-3">
-                  {sections.map((s, i) => (
-                    <li key={s.heading}>
-                      <a
-                        href={`#${slug(s.heading)}`}
-                        className="flex gap-2.5 rounded-md px-2 py-[7px] text-[12.5px] leading-snug text-muted transition-colors hover:bg-primary-light hover:text-primary"
-                      >
-                        <span className="w-4 shrink-0 text-right text-[11px] font-semibold text-primary/60">
-                          {i + 1}
-                        </span>
-                        {s.heading}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </details>
+                <LegalContents
+                  items={sections.map((s) => ({
+                    id: slug(s.heading),
+                    heading: s.heading,
+                  }))}
+                />
 
-              {/* Contact, so a reader who wants to act does not have to
-                  scroll to the end to find out how. */}
-              <div className="hidden shrink-0 rounded-xl border border-border bg-white p-4 lg:block">
-                <p className="text-[12px] font-bold uppercase tracking-wide text-heading">
-                  Questions?
-                </p>
-                <div className="mt-3 flex flex-col gap-2.5 text-[12.5px] text-muted">
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="flex items-start gap-2 transition-colors hover:text-primary"
-                  >
-                    <EnvelopeIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span className="break-all">{contactEmail}</span>
-                  </a>
-                  <a
-                    href={`tel:${phoneDisplay.replace(/\s/g, "")}`}
-                    className="flex items-center gap-2 transition-colors hover:text-primary"
-                  >
-                    <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
-                    {phoneDisplay}
-                  </a>
-                  <p className="flex items-start gap-2">
-                    <LocationPinIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                    <span>{officeAddress}</span>
+                {/* Contact, so a reader who wants to act does not have to
+                    reach the end to find out how. */}
+                <div className="shrink-0 border-t border-border/70 bg-surface/60 px-4 py-3.5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-heading">
+                    Questions?
                   </p>
+                  <div className="mt-2.5 flex flex-col gap-2 text-[12.5px] text-muted">
+                    <a
+                      href={`mailto:${contactEmail}`}
+                      className="flex items-start gap-2 transition-colors hover:text-primary"
+                    >
+                      <EnvelopeIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span className="break-all">{contactEmail}</span>
+                    </a>
+                    <a
+                      href={`tel:${phoneDisplay.replace(/\s/g, "")}`}
+                      className="flex items-center gap-2 transition-colors hover:text-primary"
+                    >
+                      <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                      {phoneDisplay}
+                    </a>
+                    <p className="flex items-start gap-2 leading-snug">
+                      <LocationPinIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span>{officeAddress}</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </details>
             </nav>
 
             {/* The document */}
@@ -140,11 +131,14 @@ export default function LegalPage({
                 </span>
               </div>
 
-              <div className="mt-5 rounded-lg border-l-[3px] border-primary bg-primary-light/40 px-4 py-3.5">
-                <p className="text-[13.5px] font-semibold uppercase tracking-wide text-primary">
+              {/* A quiet rule down the side rather than a filled panel:
+                  the summary should read as the opening of the document,
+                  not as a warning pinned to the front of it. */}
+              <div className="mt-6 border-l-2 border-primary/25 pl-4 sm:pl-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary/70">
                   In short
                 </p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-heading">
+                <p className="mt-2 text-[15px] leading-relaxed text-heading">
                   {summary}
                 </p>
               </div>
