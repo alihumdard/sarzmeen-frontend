@@ -16,8 +16,6 @@ export const metadata: Metadata = {
  * page has to change with it.
  */
 
-const lastUpdated = "13 December 2026";
-
 const sections: LegalSection[] = [
   {
     heading: "Who we are",
@@ -301,7 +299,6 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       description="What we collect, why, and what you can ask us to do about it"
       summary="We collect what we need to run your account, publish your listings and pass on your enquiries. We do not sell your details, and we run no advertising trackers on this site."
-      lastUpdated={lastUpdated}
       sections={sections}
       sibling={{
         href: "/terms",

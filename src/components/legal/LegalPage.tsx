@@ -2,6 +2,7 @@ import Link from "next/link";
 import LegalContents from "@/components/legal/LegalContents";
 import PageBanner from "@/components/layout/PageBanner";
 import { contactEmail, officeAddress, phoneDisplay } from "@/constants/contact";
+import LegalSidebar from "@/components/legal/LegalSidebar";
 import {
   EnvelopeIcon,
   LocationPinIcon,
@@ -19,7 +20,6 @@ type Props = {
   description: string;
   /** The one-paragraph version, shown before the numbered sections. */
   summary: string;
-  lastUpdated: string;
   sections: LegalSection[];
   /** The other legal page, linked at the foot. */
   sibling: { href: string; label: string; blurb: string };
@@ -45,7 +45,6 @@ export default function LegalPage({
   title,
   description,
   summary,
-  lastUpdated,
   sections,
   sibling,
 }: Props) {
@@ -75,17 +74,7 @@ export default function LegalPage({
               aria-label="On this page"
               className="mb-6 lg:sticky lg:top-[119px] lg:mb-0 lg:max-h-[calc(100vh-135px)]"
             >
-              <details
-                open
-                className="legal-toc group flex min-h-0 flex-col overflow-hidden rounded-xl border border-border border-l-[3px] border-l-primary bg-white lg:max-h-[inherit]"
-              >
-                <summary className="flex shrink-0 cursor-pointer list-none items-center justify-between border-b border-border/70 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-heading lg:cursor-default">
-                  On this page
-                  <span className="text-[15px] font-normal text-muted transition-transform group-open:rotate-180 lg:hidden">
-                    ⌄
-                  </span>
-                </summary>
-
+              <LegalSidebar>
                 <LegalContents
                   items={sections.map((s) => ({
                     id: slug(s.heading),
@@ -120,18 +109,15 @@ export default function LegalPage({
                     </p>
                   </div>
                 </div>
-              </details>
+              </LegalSidebar>
             </nav>
 
             {/* The document */}
             <article className="rounded-xl border border-border bg-white p-5 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
+              <div className="border-b border-border pb-5">
                 <h1 className="text-[22px] font-bold text-heading sm:text-[25px]">
                   {title}
                 </h1>
-                <span className="rounded-full bg-primary-light px-3 py-1 text-[11.5px] font-semibold text-primary">
-                  Updated {lastUpdated}
-                </span>
               </div>
 
               <div className="mt-6 rounded-lg border-l-[3px] border-primary bg-primary-light/40 px-4 py-4 sm:px-5">

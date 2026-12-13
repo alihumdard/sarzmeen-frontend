@@ -16,8 +16,6 @@ export const metadata: Metadata = {
  * the first invoice goes out, not after.
  */
 
-const lastUpdated = "13 December 2026";
-
 const sections: LegalSection[] = [
   {
     heading: "Agreeing to these terms",
@@ -311,7 +309,6 @@ export default function TermsPage() {
       title="Terms & Conditions"
       description="The rules for using the site and for posting listings"
       summary="We are a marketplace, not a party to your deal. Listings are free. Post only what is true and what is yours to post. Verify a property yourself before you pay anybody anything."
-      lastUpdated={lastUpdated}
       sections={sections}
       sibling={{
         href: "/privacy",
