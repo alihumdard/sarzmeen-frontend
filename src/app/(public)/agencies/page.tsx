@@ -127,11 +127,15 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
             <p className="text-[11px] font-medium text-primary/80">Agents</p>
           </div>
           <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
-            <p className="text-[15px] font-bold text-heading">—</p>
+            <p className="text-[15px] font-bold text-heading">
+              {agency.propertiesForSale ?? "—"}
+            </p>
             <p className="text-[11px] font-medium text-muted">For Sale</p>
           </div>
           <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
-            <p className="text-[15px] font-bold text-heading">—</p>
+            <p className="text-[15px] font-bold text-heading">
+              {agency.propertiesForRent ?? "—"}
+            </p>
             <p className="text-[11px] font-medium text-muted">For Rent</p>
           </div>
         </div>

@@ -15,6 +15,9 @@ export type AgencyListItem = {
   website: string | null;
   verified: boolean;
   totalAgents: number;
+  /** Null when the endpoint did not count them; the card shows a dash. */
+  propertiesForSale: number | null;
+  propertiesForRent: number | null;
   locations: string[];
   services: string[];
   owner: {
@@ -26,10 +29,7 @@ export type AgencyListItem = {
   };
 };
 
-export type AgencyDetail = AgencyListItem & {
-  propertiesForSale: number;
-  propertiesForRent: number;
-};
+export type AgencyDetail = AgencyListItem;
 
 type PaginatedResponse<T> = {
   data: T[];
