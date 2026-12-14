@@ -86,7 +86,7 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
 
 function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-border bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
+    <div className="group flex flex-col justify-between rounded-xl border border-primary/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,35,28,0.06),0_8px_20px_-12px_rgba(15,35,28,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(15,35,28,0.08),0_18px_32px_-16px_rgba(31,122,77,0.28)]">
       <div>
         <div className="flex items-start gap-4">
           <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full shadow-sm ring-2 ring-white">
@@ -126,11 +126,11 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
             <p className="text-[15px] font-bold text-primary">{agency.totalAgents}</p>
             <p className="text-[11px] font-medium text-primary/80">Agents</p>
           </div>
-          <div className="rounded-md bg-surface px-2 py-2 text-center">
+          <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
             <p className="text-[15px] font-bold text-heading">—</p>
             <p className="text-[11px] font-medium text-muted">For Sale</p>
           </div>
-          <div className="rounded-md bg-surface px-2 py-2 text-center">
+          <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
             <p className="text-[15px] font-bold text-heading">—</p>
             <p className="text-[11px] font-medium text-muted">For Rent</p>
           </div>
@@ -143,7 +143,7 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
         )}
 
         {agency.owner && (
-          <div className="mt-3 flex items-center gap-2.5 rounded-md border border-border bg-surface px-3 py-2">
+          <div className="mt-3 flex items-center gap-2.5 rounded-md border border-heading/[0.07] bg-heading/[0.03] px-3 py-2">
             <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
               {agency.owner.avatar ? (
                 <SafeImage src={agency.owner.avatar} alt={agency.owner.name} fill sizes="32px" className="object-cover" unoptimized />
