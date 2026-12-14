@@ -17,7 +17,13 @@ export default function AgencyCard({ agency }: AgencyCardProps) {
   const phoneClean = agency.phone.replace(/\s/g, "");
 
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-border bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
+    /*
+     * A firmer edge and a real shadow. On the page's near-white
+     * background a hairline grey border left the cards floating with
+     * no shape to them; the tinted edge also ties them to the site's
+     * green rather than the browser default grey.
+     */
+    <div className="group flex flex-col justify-between rounded-xl border border-primary/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,35,28,0.06),0_8px_20px_-12px_rgba(15,35,28,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(15,35,28,0.08),0_18px_32px_-16px_rgba(31,122,77,0.28)]">
       <div>
         {/* Logo + name + verified badge */}
         <div className="flex items-start gap-4">
@@ -63,13 +69,13 @@ export default function AgencyCard({ agency }: AgencyCardProps) {
             </p>
             <p className="text-[11px] font-medium text-primary/80">Agents</p>
           </div>
-          <div className="rounded-md bg-surface px-2 py-2 text-center">
+          <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
             <p className="text-[15px] font-bold text-heading">
               {agency.propertiesForSale}
             </p>
             <p className="text-[11px] font-medium text-muted">For Sale</p>
           </div>
-          <div className="rounded-md bg-surface px-2 py-2 text-center">
+          <div className="rounded-md bg-heading/[0.04] px-2 py-2 text-center">
             <p className="text-[15px] font-bold text-heading">
               {agency.propertiesForRent}
             </p>
@@ -82,7 +88,7 @@ export default function AgencyCard({ agency }: AgencyCardProps) {
         </p>
 
         {/* Owner — the person who runs the agency. */}
-        <div className="mt-3 flex items-center gap-2.5 rounded-md border border-border bg-surface px-3 py-2">
+        <div className="mt-3 flex items-center gap-2.5 rounded-md border border-heading/[0.07] bg-heading/[0.03] px-3 py-2">
           <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
             <SafeImage
               src={agency.owner.avatar}

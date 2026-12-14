@@ -65,11 +65,11 @@ export default function AgentsContent() {
   return (
     <>
       {/* Search bar */}
-      <section className="py-6">
+      <section className="bg-primary-light/25 py-6">
         <div className="container-page">
           <form
             onSubmit={handleSearch}
-            className="flex flex-col gap-3 rounded-xl border border-border bg-white p-4 shadow-sm sm:flex-row"
+            className="flex flex-col gap-3 rounded-xl border border-primary/15 bg-white p-4 shadow-[0_1px_3px_rgba(15,35,28,0.06)] sm:flex-row"
           >
             {/*
               `min-w-0` lets the field shrink below its placeholder width. A
@@ -98,7 +98,7 @@ export default function AgentsContent() {
       </section>
 
       {/* Results */}
-      <section className="pb-12">
+      <section className="bg-primary-light/25 pb-12">
         <div className="container-page">
           <div className="flex items-center justify-between">
             <h2 className="text-[20px] font-bold text-heading">
@@ -144,7 +144,7 @@ export default function AgentsContent() {
               )}
             </>
           ) : (
-            <div className="mt-12 flex flex-col items-center rounded-xl border border-border bg-white p-12 text-center shadow-sm">
+            <div className="mt-12 flex flex-col items-center rounded-xl border border-primary/15 bg-white p-12 text-center shadow-[0_1px_3px_rgba(15,35,28,0.06)]">
               <h3 className="text-[18px] font-bold text-heading">No agents found</h3>
               <p className="mt-2 max-w-sm text-[13px] text-text">
                 Try a different search or browse all agents.
@@ -167,7 +167,13 @@ export default function AgentsContent() {
 
 function AgentApiCard({ agent }: { agent: AgentListItem }) {
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-border bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
+    /*
+     * A firmer edge and a real shadow. On the page's near-white
+     * background a hairline grey border left the cards floating with
+     * no shape to them; the tinted edge also ties them to the site's
+     * green rather than the browser default grey.
+     */
+    <div className="group flex flex-col justify-between rounded-xl border border-primary/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,35,28,0.06),0_8px_20px_-12px_rgba(15,35,28,0.12)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(15,35,28,0.08),0_18px_32px_-16px_rgba(31,122,77,0.28)]">
       <div>
         <div className="flex items-start gap-4">
           <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-white shadow-sm">
@@ -213,7 +219,7 @@ function AgentApiCard({ agent }: { agent: AgentListItem }) {
         {agent.specializations && agent.specializations.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1">
             {agent.specializations.slice(0, 3).map((spec) => (
-              <span key={spec} className="rounded bg-surface px-2 py-0.5 text-[11px] text-muted">
+              <span key={spec} className="rounded bg-heading/[0.05] px-2 py-0.5 text-[11px] text-muted">
                 {spec}
               </span>
             ))}

@@ -54,7 +54,7 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
         </Suspense>
       </PageBanner>
 
-      <section className="bg-surface py-8">
+      <section className="bg-primary-light/25 py-8">
         <div className="container-page">
           {results.length > 0 ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -63,7 +63,7 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-border bg-white py-16 text-center">
+            <div className="rounded-xl border border-primary/15 bg-white py-16 text-center shadow-[0_1px_3px_rgba(15,35,28,0.06)]">
               <p className="text-[15px] font-semibold text-heading">
                 {q ? `No agencies match "${q}"` : city ? `No agencies found in ${city}` : "No agencies found"}
               </p>
