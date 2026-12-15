@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useSubscribe } from "@/lib/useSubscribe";
 import {
   ChevronRightIcon,
   EnvelopeIcon,
@@ -75,13 +76,10 @@ function LinkColumn({
 
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const { subscribe, sending, done, error } = useSubscribe("footer");
 
-  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!email) return;
-    // No API yet — just acknowledges the submission.
-    setSubscribed(true);
+  async function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+    await subscribe(event);
     setEmail("");
   }
 
@@ -105,12 +103,11 @@ export default function Footer() {
             </div>
           </div>
 
-          <form
-            onSubmit={handleSubscribe}
-            className="flex w-full max-w-sm shrink-0 gap-2"
-          >
+          <div className="w-full max-w-sm shrink-0">
+          <form onSubmit={handleSubscribe} className="flex w-full gap-2">
             <input
               type="email"
+              name="email"
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -119,11 +116,19 @@ export default function Footer() {
             />
             <button
               type="submit"
-              className="h-10 shrink-0 rounded-md bg-heading px-4 text-[13px] font-semibold text-white transition-colors hover:bg-black"
+              disabled={sending || done}
+              className="h-10 shrink-0 rounded-md bg-heading px-4 text-[13px] font-semibold text-white transition-colors hover:bg-black disabled:opacity-70"
             >
-              {subscribed ? "Subscribed" : "Subscribe Now"}
+              {done ? "Subscribed" : sending ? "Sending..." : "Subscribe Now"}
             </button>
           </form>
+
+          {error && (
+            <p role="alert" className="mt-1.5 text-[11.5px] text-white">
+              {error}
+            </p>
+          )}
+          </div>
         </div>
       </div>
 

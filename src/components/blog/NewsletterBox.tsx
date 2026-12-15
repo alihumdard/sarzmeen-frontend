@@ -1,21 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { EnvelopeIcon } from "@/components/ui/Icons";
+import { useSubscribe } from "@/lib/useSubscribe";
 
-/**
- * Newsletter sign-up in the blog sidebar.
- *
- * V1 only acknowledges the submission — there is no endpoint to post to yet,
- * so the address is not sent anywhere.
- */
+/** Newsletter sign-up in the blog sidebar. */
 export default function NewsletterBox() {
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
+  const { subscribe, sending, done, error } = useSubscribe("blog");
 
   return (
     <div className="rounded-lg bg-primary p-5 text-white">
@@ -34,7 +24,7 @@ export default function NewsletterBox() {
         </div>
       </div>
 
-      {submitted ? (
+      {done ? (
         <p
           role="status"
           className="mt-4 rounded-md bg-white/15 px-3 py-3 text-center text-[12px] font-medium"
@@ -42,7 +32,7 @@ export default function NewsletterBox() {
           Thanks for subscribing!
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-4">
+        <form onSubmit={subscribe} className="mt-4">
           <label htmlFor="newsletter-email" className="sr-only">
             Email address
           </label>
@@ -57,10 +47,17 @@ export default function NewsletterBox() {
 
           <button
             type="submit"
-            className="mt-3 w-full rounded-md bg-white py-2.5 text-[12px] font-semibold text-primary transition-colors hover:bg-primary-light"
+            disabled={sending}
+            className="mt-3 w-full rounded-md bg-white py-2.5 text-[12px] font-semibold text-primary transition-colors hover:bg-primary-light disabled:opacity-60"
           >
-            Subscribe
+            {sending ? "Signing you up..." : "Subscribe"}
           </button>
+
+          {error && (
+            <p role="alert" className="mt-2 text-[11.5px] text-white/90">
+              {error}
+            </p>
+          )}
         </form>
       )}
     </div>

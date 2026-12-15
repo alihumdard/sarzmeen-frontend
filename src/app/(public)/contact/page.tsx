@@ -120,19 +120,12 @@ export default async function ContactPage() {
 
       <section className="bg-white py-8 sm:py-10">
         <div className="container-page">
-          <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
+          {/* items-start: without it the grid stretches both cards to the
+              taller one's height, so the short thank-you panel left a tall
+              empty space under itself once the form was submitted. */}
+          <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_0.95fr]">
             {/* Send Us a Message */}
             <section className="rounded-lg border border-border bg-white p-5 shadow-[0_12px_34px_rgba(15,35,28,0.08)] sm:p-6">
-              <div>
-                <h2 className="text-[20px] font-bold text-heading">
-                  Send Us a Message
-                </h2>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                  Fill out the form and our team will get back to you as soon
-                  as possible.
-                </p>
-              </div>
-
               <ContactForm />
             </section>
 

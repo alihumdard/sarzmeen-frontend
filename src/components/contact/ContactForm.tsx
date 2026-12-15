@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Dropdown from "@/components/ui/Dropdown";
-import { SendIcon } from "@/components/ui/Icons";
+import { CheckIcon, SendIcon } from "@/components/ui/Icons";
 import { submitInquiry, InquiryError } from "@/lib/api/inquiries";
 
 const interestOptions = [
@@ -79,19 +79,31 @@ export default function ContactForm() {
     }
   }
 
+  /*
+   * The confirmation replaces the whole card, heading included. Keeping the
+   * "Send Us a Message" title and its instruction above a short thank-you
+   * panel left the card taller than its contents, with a band of empty
+   * white below the message.
+   */
   if (success) {
     return (
-      <div className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <p className="text-[15px] font-semibold text-emerald-700">
-          Thank you for your message!
+      <div className="flex flex-col items-center py-6 text-center sm:py-8">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <CheckIcon className="h-6 w-6" />
+        </span>
+
+        <h2 className="mt-4 text-[20px] font-bold text-heading">
+          Thank you for your message
+        </h2>
+        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
+          We have received your enquiry and our team will get back to you
+          shortly, usually within one working day.
         </p>
-        <p className="mt-1 text-[13px] text-emerald-600">
-          Our team will get back to you shortly.
-        </p>
+
         <button
           type="button"
           onClick={() => setSuccess(false)}
-          className="mt-4 text-[12px] font-semibold text-primary hover:underline"
+          className="mt-5 inline-flex items-center justify-center rounded-md border border-primary/25 px-4 py-2 text-[12.5px] font-semibold text-primary transition-colors hover:bg-primary/5"
         >
           Send another message
         </button>
@@ -100,7 +112,18 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit}>
+      <div>
+        <h2 className="text-[20px] font-bold text-heading">
+          Send Us a Message
+        </h2>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+          Fill out the form and our team will get back to you as soon as
+          possible.
+        </p>
+      </div>
+
+      <div className="mt-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <FieldLabel htmlFor="name">Your Name</FieldLabel>
@@ -175,6 +198,7 @@ export default function ContactForm() {
         <SendIcon className="h-4 w-4" />
         {submitting ? "Sending..." : "Send Message"}
       </button>
+      </div>
     </form>
   );
 }

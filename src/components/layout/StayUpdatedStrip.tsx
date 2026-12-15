@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { EnvelopeIcon } from "@/components/ui/Icons";
+import { useSubscribe } from "@/lib/useSubscribe";
 
 type StayUpdatedStripProps = {
   /**
@@ -15,20 +15,12 @@ type StayUpdatedStripProps = {
 
 /**
  * Wide newsletter strip used at the foot of the inner pages.
- *
- * V1 only acknowledges the submission — there is no endpoint to post to yet,
- * so the address is not sent anywhere.
  */
 export default function StayUpdatedStrip({
   theme = "light",
   background = "surface",
 }: StayUpdatedStripProps) {
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
+  const { subscribe, sending, done, error } = useSubscribe("strip");
 
   const isDark = theme === "dark";
 
@@ -100,7 +92,7 @@ export default function StayUpdatedStrip({
               </div>
             </div>
 
-            {submitted ? (
+            {done ? (
               <p
                 role="status"
                 className={`shrink-0 rounded-md px-6 py-3 text-center text-[12px] font-semibold ${styles.confirmation}`}
@@ -108,9 +100,10 @@ export default function StayUpdatedStrip({
                 Thanks for subscribing!
               </p>
             ) : (
+              <div className="w-full shrink-0 lg:w-auto">
               <form
-                onSubmit={handleSubmit}
-                className="flex w-full shrink-0 flex-col gap-3 sm:flex-row lg:w-auto"
+                onSubmit={subscribe}
+                className="flex w-full flex-col gap-3 sm:flex-row"
               >
                 <label htmlFor="stay-updated-email" className="sr-only">
                   Email address
@@ -126,11 +119,24 @@ export default function StayUpdatedStrip({
 
                 <button
                   type="submit"
-                  className={`shrink-0 rounded-md px-6 py-2.5 text-[12px] font-semibold transition-colors ${styles.button}`}
+                  disabled={sending}
+                  className={`shrink-0 rounded-md px-6 py-2.5 text-[12px] font-semibold transition-colors disabled:opacity-60 ${styles.button}`}
                 >
-                  Subscribe Now
+                  {sending ? "Signing you up..." : "Subscribe Now"}
                 </button>
               </form>
+
+              {/* Said plainly, so nobody walks away thinking they signed
+                  up when the address never reached us. */}
+              {error && (
+                <p
+                  role="alert"
+                  className={`mt-2 text-[11.5px] ${isDark ? "text-white/90" : "text-red-700"}`}
+                >
+                  {error}
+                </p>
+              )}
+              </div>
             )}
           </div>
         </div>
