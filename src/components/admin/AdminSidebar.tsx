@@ -123,6 +123,13 @@ const menuGroups: MenuGroup[] = [
         implemented: true,
       },
       {
+        label: "Subscribers",
+        href: "/admin/subscribers",
+        anyPermission: ["inquiries.view.any"],
+        icon: "message",
+        implemented: true,
+      },
+      {
         label: "Messages",
         href: "/admin/messages",
         icon: "message",
