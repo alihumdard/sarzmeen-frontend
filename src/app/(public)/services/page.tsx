@@ -89,7 +89,7 @@ export default async function ServicesPage({
               {servicesStats.map((stat) => (
                 <div key={stat.label} className="bg-surface px-5 py-7 sm:px-6">
                   <dt className="text-[22px] font-bold leading-none text-primary sm:text-[26px]">
-                    {stat.value}
+                    {stat.value ?? all.length}
                   </dt>
                   <dd className="mt-2 text-[11.5px] leading-5 text-muted">
                     {stat.label}

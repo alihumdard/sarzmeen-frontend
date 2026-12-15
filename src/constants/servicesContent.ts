@@ -17,10 +17,12 @@ export const servicesIntro = {
  * stand behind, not invented numbers.
  */
 export const servicesStats = [
-  { value: "6", label: "Services under one roof" },
+  /* The first value is filled in from the live count on the page, so it
+     cannot drift the way a hand-written "6" did. */
+  { value: null, label: "Services under one roof" },
   { value: "Lahore", label: "Our own team, on the ground" },
-  { value: "End to end", label: "Search through to transfer" },
-  { value: "No fee", label: "Until we have something for you" },
+  { value: "Real estate", label: "Where we know the ground best" },
+  { value: "No retainer", label: "Until the scope is agreed" },
 ];
 
 export const servicesCta = {
