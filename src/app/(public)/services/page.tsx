@@ -191,13 +191,19 @@ function ServiceRow({
           {step}
         </span>
 
-        {/* The line linking this step to the next one. */}
-        {!isLast && (
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 top-5 w-px bg-border"
-          />
-        )}
+        {/*
+          * The line linking one step to the next. On the last row it
+          * fades out rather than disappearing: cutting it off left the
+          * sequence looking broken, as though a row had failed to load.
+          */}
+        <span
+          aria-hidden="true"
+          className={
+            isLast
+              ? "absolute bottom-0 top-5 w-px bg-[linear-gradient(to_bottom,var(--color-border)_0%,var(--color-border)_35%,transparent_100%)]"
+              : "absolute bottom-0 top-5 w-px bg-border"
+          }
+        />
       </div>
 
       <article className="group mb-5 overflow-hidden rounded-2xl border border-border bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgba(31,122,77,0.12)]">
