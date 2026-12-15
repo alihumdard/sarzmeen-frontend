@@ -10,7 +10,7 @@ import type {
 } from "@/types/societyMap";
 
 export const metadata: Metadata = {
-  title: "Society Maps — Lahore, Islamabad & Karachi",
+  title: "Society Maps for Lahore, Islamabad & Karachi",
   description:
     "Download high-resolution society maps for housing schemes across Pakistan, with block layouts, plot numbering and area details.",
 };
@@ -65,7 +65,7 @@ export default async function SocietyMapsPage() {
     <main>
       <PageBanner
         title="Society Maps"
-        description="Block layouts and plot maps for housing societies across Pakistan — view them in detail or download a copy."
+        description="Block layouts and plot maps for housing societies across Pakistan, view them in detail or download a copy."
         crumbs={[{ label: "Home", href: "/" }, { label: "Society Maps" }]}
         contentMaxWidth="720px"
         image="/images/city-lahore-skyline.jpg"

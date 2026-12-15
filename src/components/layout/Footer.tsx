@@ -136,7 +136,7 @@ export default function Footer() {
             <Link href="/" className="inline-flex">
               <Image
                 src="/logos/sarzmeenx-horizontal-light.png"
-                alt="SarzameenX — Your Property, Our Priority"
+                alt="SarzameenX, Your Property, Our Priority"
                 width={938}
                 height={240}
                 className="h-9 w-auto"

@@ -6,7 +6,7 @@ import type { Video } from "@/types/video";
 import type { VideoCategoryGroup } from "@/types/video";
 
 export const metadata: Metadata = {
-  title: "Sarzameen X Tube — Property Videos & Guides",
+  title: "Sarzameen X Tube | Property Videos & Guides",
   description:
     "Property walkthroughs, area guides and how-to videos from SarzameenX and the agencies and agents listing with us.",
 };
@@ -45,7 +45,7 @@ export default async function TubePage() {
     <main>
       <PageBanner
         title="Sarzameen X Tube"
-        description="Property walkthroughs, area guides and how-to videos — from us and from the agencies listing with us."
+        description="Property walkthroughs, area guides and how-to videos, from us and from the agencies listing with us."
         crumbs={[{ label: "Home", href: "/" }, { label: "Sarzameen X Tube" }]}
         contentMaxWidth="720px"
         image="/images/city-lahore-skyline.jpg"

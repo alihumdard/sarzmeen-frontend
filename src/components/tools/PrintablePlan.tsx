@@ -219,12 +219,12 @@ export default function PrintablePlan({
       )}
 
       <p className="pp-note">
-        An estimate only. Actual plans vary by developer and project — contact
+        An estimate only. Actual plans vary by developer and project. Contact
         the agent for the published schedule.
       </p>
 
       <footer className="pp-foot">
-        <span>SarzameenX — Pakistan&apos;s trusted property marketplace</span>
+        <span>SarzameenX, Pakistan&apos;s trusted property marketplace</span>
         <span>sarzameenx.com · {contactEmail}</span>
       </footer>
     </div>

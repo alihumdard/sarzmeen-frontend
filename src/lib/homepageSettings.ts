@@ -63,7 +63,7 @@ export const defaultHero: HeroBannerSettings = {
   tagline: "Pakistan's Trusted Property Marketplace",
   heading: "Find Your Perfect\nProperty in",
   headingHighlight: "Pakistan",
-  description: "From skyline penthouses to family homes — explore verified properties for sale in all major cities of Pakistan.",
+  description: "From skyline penthouses to family homes, explore verified properties for sale in all major cities of Pakistan.",
   backgroundImage: "/images/hero-home.png",
   trustBadgeTitle: "Trusted by Thousands",
   trustBadgeSubtitle: "100% Verified Listings",

@@ -70,7 +70,7 @@ export default function PropertyGallery({
         {mainImage ? (
           <Image
             src={mainImage}
-            alt={`${title} — photo ${active + 1}`}
+            alt={`${title}, photo ${active + 1}`}
             fill
             priority
             sizes="(min-width: 1024px) 620px, 100vw"

@@ -42,7 +42,7 @@ export default function VerifyEmailBanner() {
       <p className="text-[12px] leading-relaxed">
         <span className="font-semibold">Your email is not verified yet.</span>{" "}
         {state === "sent"
-          ? "A fresh link is on its way — check your inbox and spam folder."
+          ? "A fresh link is on its way, check your inbox and spam folder."
           : "Open the link we emailed you to confirm this address."}
       </p>
 
@@ -59,7 +59,7 @@ export default function VerifyEmailBanner() {
 
       {state === "failed" && (
         <span className="text-[11.5px] font-medium text-red-700">
-          Could not send it — please try again shortly.
+          Could not send it, please try again shortly.
         </span>
       )}
     </div>

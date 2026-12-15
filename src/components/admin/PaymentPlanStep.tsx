@@ -70,7 +70,7 @@ export default function PaymentPlanStep({ specs, onChange, totalPrice }: Props) 
             {plan.balanced
               ? "Plan matches the total price."
               : plan.remaining > 0
-                ? `PKR ${formatExact(plan.remaining)} still unallocated — add instalments or a possession payment.`
+                ? `PKR ${formatExact(plan.remaining)} still unallocated, add instalments or a possession payment.`
                 : `Plan exceeds the price by PKR ${formatExact(Math.abs(plan.remaining))}.`}
           </div>
         )}

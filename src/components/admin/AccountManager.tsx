@@ -422,7 +422,7 @@ export default function AccountManager({
         <p className="text-[12px] leading-relaxed text-gray-600">
           {isApproving
             ? "Their listings and profile become visible to buyers straight away."
-            : "You can approve them later — rejecting does not delete the account."}
+            : "You can approve them later, rejecting does not delete the account."}
         </p>
       </AdminModal>
     </div>

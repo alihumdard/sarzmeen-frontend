@@ -359,7 +359,7 @@ export default function PaymentCalculator({
 
   /** The plan as pasteable text, for WhatsApp and email. */
   const planAsText = () => {
-    const lines: string[] = ["Payment Plan — SarzameenX"];
+    const lines: string[] = ["Payment Plan | SarzameenX"];
     if (title) lines.push(title);
     lines.push("");
 
@@ -397,7 +397,7 @@ export default function PaymentCalculator({
 
     lines.push("", `Total: ${formatPKR(discounted.netTotal)}`, "");
     lines.push(
-      "An estimate only. Actual plans vary by developer and project.",
+      "An estimate only. Actual plans vary by developer and project. Contact the agent for the published schedule.",
     );
 
     return lines.join("\n");
@@ -984,14 +984,14 @@ export default function PaymentCalculator({
             {!hasPrice
               ? "Enter the area and rate to start."
               : plan.overAllocated
-                ? `Over-allocated by ${(plan.pinnedPercent - 100).toFixed(2)}% — reduce one of the values you set.`
+                ? `Over-allocated by ${(plan.pinnedPercent - 100).toFixed(2)}%, reduce one of the values you set.`
                 : plan.valid
                   ? `Adds up to 100%${
                       months > 0
                         ? ` over roughly ${Math.ceil(months / 12)} year${months > 12 ? "s" : ""}`
                         : ""
-                    } — good to go.`
-                  : `${plan.percentTotal.toFixed(2)}% assigned — set a value for at least one more component.`}
+                    }, good to go.`
+                  : `${plan.percentTotal.toFixed(2)}% assigned, set a value for at least one more component.`}
           </span>
 
           <button
@@ -1086,7 +1086,7 @@ export default function PaymentCalculator({
                       if (e.key === "Enter") savePlan();
                     }}
                     maxLength={120}
-                    placeholder="e.g. DHA Phase 6 — 10 Marla"
+                    placeholder="e.g. DHA Phase 6, 10 Marla"
                     className={inputClass}
                   />
                 </label>
@@ -1218,8 +1218,8 @@ export default function PaymentCalculator({
         )}
 
         <p className="mt-3 text-[11px] leading-5 text-muted">
-          An estimate only. Actual plans vary by developer and project —
-          contact the agent for the published schedule.
+          An estimate only. Actual plans vary by developer and project.
+          Contact the agent for the published schedule.
         </p>
         </div>
       </div>

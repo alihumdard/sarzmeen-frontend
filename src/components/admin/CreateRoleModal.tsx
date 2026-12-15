@@ -434,7 +434,7 @@ export default function CreateRoleModal({
                     </select>
                   </Field>
 
-                  <Field label="Assign to Existing Users" hint="Optional — you can also assign this role later.">
+                  <Field label="Assign to Existing Users" hint="Optional, you can also assign this role later.">
                     <select defaultValue="" className={adminSelectClass}>
                       <option value="" disabled>
                         Select users

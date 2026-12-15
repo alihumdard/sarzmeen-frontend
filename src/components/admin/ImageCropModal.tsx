@@ -89,7 +89,7 @@ export default function ImageCropModal({ file, onCancel, onCropped }: Props) {
 
       if (output.width < edgeFloor || output.height < edgeFloor) {
         setError(
-          `That crop is ${output.width}×${output.height}px. Each side needs at least ${edgeFloor}px — zoom out or select a larger area.`,
+          `That crop is ${output.width}×${output.height}px. Each side needs at least ${edgeFloor}px, zoom out or select a larger area.`,
         );
         return;
       }

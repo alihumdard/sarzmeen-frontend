@@ -746,7 +746,7 @@ export default function AddProjectForm({ projectId }: { projectId?: string } = {
               </h3>
               <p className="mt-1 text-[12px] text-gray-500">
                 {paymentType === "full_payment"
-                  ? "Paid in full, so there is no instalment split — just add each unit type with its area and rate."
+                  ? "Paid in full, so there is no instalment split, just add each unit type with its area and rate."
                   : "Set the percentage split once, then add each unit type with just its area and rate."}
               </p>
               <div className="mt-5">
@@ -1286,7 +1286,7 @@ export default function AddProjectForm({ projectId }: { projectId?: string } = {
               <p className="mt-1 text-[12px] text-gray-500">Meta information and visibility.</p>
               <div className="mt-5 space-y-4">
                 <Field label="Meta Title" error={fieldError("metaTitle")}>
-                  <input autoComplete="off" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} placeholder="e.g. Lahore Smart City — Project Overview" className={adminInputClass} maxLength={70} />
+                  <input autoComplete="off" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} placeholder="e.g. Lahore Smart City Project Overview" className={adminInputClass} maxLength={70} />
                 </Field>
                 <Field label="Meta Description" error={fieldError("metaDescription")}>
                   <textarea autoComplete="off" value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} placeholder="Short SEO description..." className={adminTextareaClass} maxLength={160} />

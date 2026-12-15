@@ -77,7 +77,7 @@ export default function Header() {
         >
           <Image
             src="/logos/sarzmeenx-horizontal.png"
-            alt="SarzameenX — Your Property, Our Priority"
+            alt="SarzameenX, Your Property, Our Priority"
             width={938}
             height={240}
             priority

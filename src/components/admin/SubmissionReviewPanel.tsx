@@ -169,7 +169,7 @@ export default function SubmissionReviewPanel({
                 {submission.nocApproved === null
                   ? "Not stated"
                   : submission.nocApproved
-                    ? `Approved${submission.nocAuthority ? ` — ${submission.nocAuthority}` : ""}`
+                    ? `Approved${submission.nocAuthority ? `, ${submission.nocAuthority}` : ""}`
                     : "Not yet approved"}
                 {/* Their claim, not a check the site has made. */}
                 <span className="ml-1 text-gray-400">(as stated)</span>
@@ -225,7 +225,7 @@ export default function SubmissionReviewPanel({
                   /* Without one, the outcome cannot be emailed and
                      somebody has to ring them instead. */
                   <span className="text-amber-700">
-                    None — call them with the outcome
+                    None on file, so call them with the outcome
                   </span>
                 )}
               </dd>
@@ -291,7 +291,7 @@ export default function SubmissionReviewPanel({
               <span className="text-[11.5px] text-gray-400">
                 {submission.contact.email
                   ? "The sender is emailed either way."
-                  : "No email on file — tell them yourself."}
+                  : "No email on file, tell them yourself."}
               </span>
             </div>
           )}

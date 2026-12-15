@@ -275,7 +275,7 @@ export default function SubmitMapDialog() {
                       className="w-full text-[12px] file:mr-3 file:rounded-lg file:border-0 file:bg-surface file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:text-heading"
                     />
                     <span className="mt-1 block text-[11px] text-muted">
-                      Optional — the approved plan or NOC, if you have it.
+                      Optional, the approved plan or NOC, if you have it.
                     </span>
                   </label>
                 </div>
@@ -346,7 +346,7 @@ export default function SubmitMapDialog() {
                     className="w-full text-[12px] file:mr-3 file:rounded-lg file:border-0 file:bg-surface file:px-3.5 file:py-2 file:text-[12px] file:font-semibold file:text-heading"
                   />
                   <span className="mt-1 block text-[11px] text-muted">
-                    Optional — helps our team know who they are speaking to.
+                    Optional, helps our team know who they are speaking to.
                   </span>
                 </label>
 

@@ -767,7 +767,7 @@ function InquiryDetailModal({
               </div>
             ) : (
               <p className="mt-1.5 rounded-lg border border-dashed border-gray-200 p-3 text-[11px] text-gray-400">
-                General inquiry — not linked to a property or project.
+                General inquiry, not linked to a property or project.
               </p>
             )}
           </div>

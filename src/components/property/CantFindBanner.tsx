@@ -14,7 +14,7 @@ export default function CantFindBanner() {
             Can&apos;t Find What You&apos;re Looking For?
           </h2>
           <p className="mt-1.5 text-[13px] text-white/85">
-            Let us help you find the perfect property — our team is ready to
+            Let us help you find the perfect property, our team is ready to
             assist.
           </p>
         </div>

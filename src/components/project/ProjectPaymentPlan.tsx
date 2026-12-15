@@ -165,7 +165,7 @@ function UnitPlan({
     <div className="max-w-[640px]">
       <h2 className="text-[16px] font-bold text-heading">Payment Plan</h2>
       <p className="mt-1.5 text-[12px] text-muted">
-        Indicative breakdown — contact us for the full schedule.
+        Indicative breakdown, contact us for the full schedule.
       </p>
 
       {units.length > 1 && (
@@ -423,7 +423,7 @@ function LegacyPlan({ project }: ProjectPaymentPlanProps) {
     <div className="max-w-[520px]">
       <h2 className="text-[16px] font-bold text-heading">Payment Plan</h2>
       <p className="mt-1.5 text-[12px] text-muted">
-        Indicative installment breakdown — contact us for the full schedule.
+        Indicative installment breakdown, contact us for the full schedule.
       </p>
 
       <dl className="mt-4 overflow-hidden rounded-md border border-border">

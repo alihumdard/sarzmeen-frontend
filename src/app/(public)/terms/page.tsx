@@ -84,7 +84,7 @@ const sections: LegalSection[] = [
             advertise it.
           </li>
           <li>
-            The details are true — the price, the size, the location, the
+            The details are true, the price, the size, the location, the
             condition and the legal status.
           </li>
           <li>
@@ -116,7 +116,7 @@ const sections: LegalSection[] = [
             not exist
           </li>
           <li>
-            A price or description meant to mislead — including a figure posted
+            A price or description meant to mislead, including a figure posted
             to draw enquiries you have no intention of honouring
           </li>
           <li>
@@ -127,7 +127,7 @@ const sections: LegalSection[] = [
           </li>
           <li>
             Using enquiry details for anything other than answering that
-            enquiry — no bulk marketing, no selling the contact on
+            enquiry, no bulk marketing, no selling the contact on
           </li>
           <li>
             Collecting data from the site by scraping, or copying listings in
@@ -175,8 +175,8 @@ const sections: LegalSection[] = [
           seller.
         </p>
         <p>
-          If paid services are introduced, the price and the terms — including
-          anything about refunds — will be set out before you are asked to pay
+          If paid services are introduced, the price and the terms, including
+          anything about refunds, will be set out before you are asked to pay
           for anything. Nothing here obliges you to pay for a service you have
           not agreed to.
         </p>
@@ -245,8 +245,8 @@ const sections: LegalSection[] = [
           long as the listing is live.
         </p>
         <p>
-          The site itself — its design, its code, the SarzameenX name and mark
-          — is ours, and may not be copied or reused without permission.
+          The site itself, its design, its code, the SarzameenX name and mark,
+is ours, and may not be copied or reused without permission.
         </p>
         <p>
           If you believe something on the site infringes your copyright, write

@@ -103,7 +103,7 @@ export async function prepareImages(files: File[]): Promise<PreparedImages> {
       if (width < MIN_EDGE || height < MIN_EDGE) {
         rejected.push({
           file,
-          reason: `too small (${width}×${height}px — needs at least ${MIN_EDGE}px on each side)`,
+          reason: `too small (${width}×${height}px, needs at least ${MIN_EDGE}px on each side)`,
         });
         continue;
       }
@@ -113,7 +113,7 @@ export async function prepareImages(files: File[]): Promise<PreparedImages> {
       if (out.size > MAX_BYTES) {
         rejected.push({
           file,
-          reason: `still ${(out.size / 1024 / 1024).toFixed(1)}MB after resizing — the limit is 2MB`,
+          reason: `still ${(out.size / 1024 / 1024).toFixed(1)}MB after resizing, the limit is 2MB`,
         });
         continue;
       }

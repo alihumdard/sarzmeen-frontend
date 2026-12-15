@@ -427,10 +427,10 @@ export default function PaymentPlanCalculator({
           {!hasPrice
             ? "Enter the area and rate to start."
             : plan.overAllocated
-              ? `Over-allocated by ${(plan.pinnedPercent - 100).toFixed(2)}% — reduce one of the values you set.`
+              ? `Over-allocated by ${(plan.pinnedPercent - 100).toFixed(2)}%, reduce one of the values you set.`
               : plan.valid
-                ? `Adds up to 100%${months > 0 ? ` over roughly ${Math.ceil(months / 12)} year${months > 12 ? "s" : ""}` : ""} — good to go.`
-                : `${plan.percentTotal.toFixed(2)}% assigned — set a value for at least one more component.`}
+                ? `Adds up to 100%${months > 0 ? ` over roughly ${Math.ceil(months / 12)} year${months > 12 ? "s" : ""}` : ""}, good to go.`
+                : `${plan.percentTotal.toFixed(2)}% assigned, set a value for at least one more component.`}
         </span>
         <span className="flex gap-2">
           <button

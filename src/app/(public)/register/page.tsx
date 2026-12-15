@@ -5,7 +5,7 @@ import RedirectIfAuthenticated from "@/components/auth/RedirectIfAuthenticated";
 export const metadata: Metadata = {
   title: "Register",
   description:
-    "Create a SarzameenX account as a user, agent or agency — save properties, list them, or register your firm and manage your team.",
+    "Create a SarzameenX account as a user, agent or agency, save properties, list them, or register your firm and manage your team.",
 };
 
 /**
@@ -31,7 +31,7 @@ export default function RegisterPage() {
               </h1>
 
               <p className="mx-auto mt-3 max-w-[460px] text-[13px] leading-relaxed text-muted">
-                Register as a buyer, an agent, or an agency — list properties,
+                Register as a buyer, an agent, or an agency, list properties,
                 manage your team and reach thousands of buyers.
               </p>
             </div>

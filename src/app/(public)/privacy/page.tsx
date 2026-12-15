@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
         </ul>
         <p>
           Your password is stored as a one-way hash. Nobody at SarzameenX can
-          read it, and we cannot tell you what it is — only help you set a new
+          read it, and we cannot tell you what it is, only help you set a new
           one.
         </p>
 
@@ -77,7 +77,7 @@ const sections: LegalSection[] = [
           <li>The society name, city, map image and any supporting document</li>
           <li>
             Your name, phone number, email, your role at the society, and a
-            photograph of yourself if you provide one — so that we can verify
+            photograph of yourself if you provide one, so that we can verify
             the submission before publishing
           </li>
         </ul>
@@ -101,7 +101,7 @@ const sections: LegalSection[] = [
           any of your details.
         </p>
         <p>
-          Page and listing view counts are kept as a daily total per listing —
+          Page and listing view counts are kept as a daily total per listing,
           a number only. They are not tied to you, your account or your device.
         </p>
       </>
@@ -131,8 +131,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>Other users.</strong> Anything you publish — a listing, an
-          agency profile, an approved society map — is public by design. Your
+          <strong>Other users.</strong> Anything you publish, a listing, an
+          agency profile, an approved society map, is public by design. Your
           name and the contact details you choose to show appear with it. Your
           email address and password never appear on the site.
         </p>
@@ -187,8 +187,8 @@ const sections: LegalSection[] = [
         <p>
           We keep your account and its contents for as long as the account is
           open. If you close it, we remove your personal details and unpublish
-          your listings. Records we are required to keep — for tax, or for a
-          dispute that is still open — are kept for as long as the law
+          your listings. Records we are required to keep, for tax, or for a
+          dispute that is still open, are kept for as long as the law
           requires, and no longer.
         </p>
         <p>

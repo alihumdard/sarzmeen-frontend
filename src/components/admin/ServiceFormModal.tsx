@@ -26,12 +26,12 @@ type ServiceFormModalProps = {
 
 /** What each icon key draws, so the picker reads as more than a slug. */
 const ICON_LABELS: Record<ServiceIcon, string> = {
-  handshake: "Handshake — dealing, negotiation",
-  document: "Document — plans, paperwork",
-  search: "Search — SEO, marketing",
-  globe: "Globe — websites, online",
-  camera: "Camera — photography, tours",
-  chart: "Chart — advisory, analysis",
+  handshake: "Handshake: dealing, negotiation",
+  document: "Document: plans, paperwork",
+  search: "Search: SEO, marketing",
+  globe: "Globe: websites, online",
+  camera: "Camera: photography, tours",
+  chart: "Chart: advisory, analysis",
 };
 
 const emptyForm: ServiceInput = {

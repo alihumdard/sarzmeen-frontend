@@ -233,7 +233,7 @@ export default function LocationPicker({
 
           {matches.length >= VISIBLE && (
             <li className="border-t border-gray-100 px-3 py-1.5 text-[10.5px] text-gray-400">
-              Showing the first {VISIBLE} — keep typing to narrow it down.
+              Showing the first {VISIBLE}, keep typing to narrow it down.
             </li>
           )}
         </ul>
@@ -243,5 +243,5 @@ export default function LocationPicker({
 }
 
 function label(option: Option, parent: string | null): string {
-  return parent ? `${option.name} — ${parent}` : option.name;
+  return parent ? `${option.name}, ${parent}` : option.name;
 }

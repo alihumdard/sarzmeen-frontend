@@ -96,7 +96,7 @@ export default function CreateAccountModal({
       open={open}
       onClose={handleClose}
       title={`Add New ${noun}`}
-      description={`Creates an approved ${noun.toLowerCase()} account — they can sign in straight away.`}
+      description={`Creates an approved ${noun.toLowerCase()} account, they can sign in straight away.`}
       size="md"
       footer={
         <div className="flex items-center justify-end gap-3">

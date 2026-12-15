@@ -189,7 +189,7 @@ export default function ProjectUnitsStep({
           Payment Structure
         </legend>
         <p className="mb-3 text-[10.5px] text-gray-400">
-          One split for the whole project — every unit below is divided the same way.
+          One split for the whole project, every unit below is divided the same way.
         </p>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -234,8 +234,8 @@ export default function ProjectUnitsStep({
           {untouched
             ? "Enter the percentages for each payment component."
             : valid
-              ? "Percentages add up to 100% — good to go."
-              : `Percentages add up to ${percentTotal.toFixed(2)}% — must equal 100%. ${
+              ? "Percentages add up to 100%, good to go."
+              : `Percentages add up to ${percentTotal.toFixed(2)}%, must equal 100%. ${
                   percentTotal < 100
                     ? `${(100 - percentTotal).toFixed(2)}% still unassigned.`
                     : `Over by ${(percentTotal - 100).toFixed(2)}%.`
@@ -268,7 +268,7 @@ export default function ProjectUnitsStep({
       <fieldset className="rounded-lg border border-gray-200 p-4">
         <legend className="px-1.5 text-[12px] font-semibold text-gray-700">Unit Types</legend>
         <p className="mb-3 text-[10.5px] text-gray-400">
-          Each unit needs only its area and rate — the price is worked out for you.
+          Each unit needs only its area and rate, the price is worked out for you.
         </p>
 
         {units.length === 0 && (

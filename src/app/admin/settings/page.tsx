@@ -386,7 +386,7 @@ function EmailTab({ values, set }: TabProps) {
       />
 
       <p className="rounded-lg bg-amber-50 px-3 py-2.5 text-[11px] leading-5 text-amber-700">
-        SMTP credentials live in the server&apos;s .env file, not here — these
+        SMTP credentials live in the server&apos;s .env file, not here, these
         settings only control the sender identity and which events send mail.
       </p>
     </div>

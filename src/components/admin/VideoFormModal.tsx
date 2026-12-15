@@ -147,7 +147,7 @@ export default function VideoFormModal({
       open={open}
       onClose={onClose}
       title={isEdit ? "Edit Guide" : "Add New Guide"}
-      description="Paste a YouTube link — the thumbnail is taken from it automatically."
+      description="Paste a YouTube link, the thumbnail is taken from it automatically."
       size="lg"
       footer={
         <div className="flex items-center justify-end gap-3">
@@ -266,7 +266,7 @@ export default function VideoFormModal({
             </select>
           </Field>
 
-          <Field label="Tags" hint="Type and press Enter. Shown to nobody — they are for search.">
+          <Field label="Tags" hint="Type and press Enter. Shown to nobody, they are for search.">
             <input
               value={tagDraft}
               onChange={(event) => setTagDraft(event.target.value)}

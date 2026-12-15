@@ -120,7 +120,7 @@ export default function AdminVideosPage() {
     <div>
       <AdminPageHeader
         title="Sarzameen X Tube"
-        description="Videos on the public Sarzameen X Tube page — the site's own, and those agencies and agents have submitted."
+        description="Videos on the public Sarzameen X Tube page, the site's own, and those agencies and agents have submitted."
         action={
           <button
             type="button"

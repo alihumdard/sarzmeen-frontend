@@ -8,7 +8,7 @@ import { phoneDigits, phoneDisplay } from "@/constants/contact";
 export const metadata: Metadata = {
   title: "List Your Property",
   description:
-    "List your property for sale on SarzameenX — reach thousands of verified buyers across Lahore.",
+    "List your property for sale on SarzameenX, reach thousands of verified buyers across Lahore.",
 };
 
 const benefits = [

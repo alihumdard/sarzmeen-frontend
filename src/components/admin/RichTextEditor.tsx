@@ -180,7 +180,7 @@ function VideoField({
           setUrl(e.target.value);
           setError(null);
         }}
-        placeholder="Paste a YouTube link — https://youtu.be/…"
+        placeholder="Paste a YouTube link, https://youtu.be/…"
         className="h-8 min-w-0 flex-1 rounded-md border border-gray-200 px-2.5 text-[12px] text-gray-800 outline-none focus:border-primary"
       />
       <button

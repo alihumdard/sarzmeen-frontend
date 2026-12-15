@@ -522,7 +522,7 @@ export default function AdminSidebar({
       return (
         <div
           key={item.label}
-          title="Coming soon — this admin page hasn't been built yet"
+          title="Coming soon, this admin page hasn't been built yet"
           aria-disabled="true"
           className="flex min-h-[38px] cursor-not-allowed items-center gap-3 rounded-[6px] px-3 py-2.5 text-[13px] font-medium text-white/30"
         >
@@ -898,7 +898,7 @@ function SidebarSubLink({
   if (!implemented) {
     return (
       <div
-        title="Coming soon — this admin page hasn't been built yet"
+        title="Coming soon, this admin page hasn't been built yet"
         aria-disabled="true"
         className="flex cursor-not-allowed items-center justify-between rounded-md px-3 py-2 text-[12px] text-white/25"
       >

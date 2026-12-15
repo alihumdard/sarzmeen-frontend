@@ -142,7 +142,7 @@ export default function MyPropertiesPage() {
                       : p.status === "pending"
                         ? "Waiting for approval"
                         : p.status === "rejected"
-                          ? "Not approved — contact us"
+                          ? "Not approved, contact us"
                           : ""}
                   </span>
                 </div>

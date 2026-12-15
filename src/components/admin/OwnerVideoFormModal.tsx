@@ -99,7 +99,7 @@ export default function OwnerVideoFormModal({
       open
       onClose={onClose}
       title={video ? "Edit Video" : "Add Video"}
-      description="Paste a YouTube link — the thumbnail is taken from it automatically."
+      description="Paste a YouTube link, the thumbnail is taken from it automatically."
       size="lg"
       footer={
         <div className="flex items-center justify-end gap-3">
