@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AboutStats from "@/components/about/AboutStats";
-import TeamSection from "@/components/about/TeamSection";
 import WhoWeAre from "@/components/about/WhoWeAre";
 import WhyChooseSarzameen from "@/components/about/WhyChooseSarzameen";
 import PageBanner from "@/components/layout/PageBanner";
@@ -26,7 +25,6 @@ export default function AboutPage() {
       <WhoWeAre />
       <AboutStats />
       <WhyChooseSarzameen />
-      <TeamSection />
       {/* <StayUpdatedStrip theme="dark" background="white" /> */}
     </main>
   );

@@ -76,34 +76,3 @@ export const whyChooseUs = {
     },
   ],
 };
-
-export const team = {
-  eyebrow: "OUR TEAM",
-  heading: "Meet the People Behind SarzameenX",
-  members: [
-    {
-      id: "m1",
-      name: "Usman Tariq",
-      role: "Chief Executive Officer",
-      linkedin: "https://www.linkedin.com/",
-    },
-    {
-      id: "m2",
-      name: "Ayesha Malik",
-      role: "Chief Operating Officer",
-      linkedin: "https://www.linkedin.com/",
-    },
-    {
-      id: "m3",
-      name: "Fahad Hassan",
-      role: "Head of Sales",
-      linkedin: "https://www.linkedin.com/",
-    },
-    {
-      id: "m4",
-      name: "Sana Irfan",
-      role: "Head of Marketing",
-      linkedin: "https://www.linkedin.com/",
-    },
-  ],
-};
