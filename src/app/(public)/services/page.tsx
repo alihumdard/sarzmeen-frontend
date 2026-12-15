@@ -187,7 +187,7 @@ function ServiceRow({
     <div className="relative grid lg:grid-cols-[64px_1fr]">
       {/* Numbered spine, so the six rows read as one sequence. */}
       <div className="relative hidden justify-center lg:flex">
-        <span className="absolute top-7 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-primary bg-white font-mono text-[12px] font-bold text-primary">
+        <span className="absolute top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 border-primary bg-white font-mono text-[12px] font-bold text-primary">
           {step}
         </span>
 
@@ -195,53 +195,50 @@ function ServiceRow({
         {!isLast && (
           <span
             aria-hidden="true"
-            className="absolute bottom-0 top-7 w-px bg-border"
+            className="absolute bottom-0 top-5 w-px bg-border"
           />
         )}
       </div>
 
-      <article className="group mb-5 grid overflow-hidden rounded-2xl border border-border bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgba(31,122,77,0.12)] lg:grid-cols-[300px_1fr]">
-      {/* Icon panel */}
-      <div
-        className="relative flex items-center gap-4 overflow-hidden bg-[linear-gradient(145deg,var(--color-primary)_0%,var(--color-primary-dark)_100%)] px-6 py-6 lg:flex-col lg:items-start lg:justify-center lg:gap-5 lg:px-8 lg:py-10"
-      >
-        {/* Faint circles, so the panel has some depth behind the icon. */}
+      <article className="group mb-5 overflow-hidden rounded-2xl border border-border bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgba(31,122,77,0.12)]">
+      {/* Header band */}
+      <div className="relative flex items-center gap-4 overflow-hidden bg-[linear-gradient(145deg,var(--color-primary)_0%,var(--color-primary-dark)_100%)] px-6 py-5 sm:px-7">
+        {/* Faint circles, so the band has some depth behind the icon. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10"
+          className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-white/10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-white/[0.07]"
+          className="pointer-events-none absolute -bottom-20 left-24 h-36 w-36 rounded-full bg-white/[0.07]"
         />
 
-        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 lg:h-16 lg:w-16">
-          <Icon className="h-7 w-7 lg:h-8 lg:w-8" />
+        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
+          <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
         </span>
 
-        <div className="relative min-w-0">
+        <div className="relative min-w-0 flex-1">
           {/* The spine carries the number on desktop; show it here when
               the spine is hidden at narrow widths. */}
           <span className="block font-mono text-[11px] font-bold tracking-widest text-white/60 lg:hidden">
             {step}
           </span>
-          <h3 className="mt-1 text-[17px] font-bold leading-snug text-white lg:mt-0 lg:text-[19px]">
+          <h3 className="text-[17px] font-bold leading-snug text-white sm:text-[19px]">
             {service.title}
           </h3>
+          <p className="mt-1 text-[12px] font-medium text-white/75">
+            {service.outcome}
+          </p>
         </div>
       </div>
 
       {/* Detail */}
       <div className="min-w-0 px-6 py-6 sm:px-7 sm:py-7">
-        <p className="inline-flex items-center gap-2 rounded-full bg-primary-light px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
-          {service.outcome}
-        </p>
-
-        <p className="mt-3 text-[13.5px] leading-7 text-muted">
+        <p className="text-[13.5px] leading-7 text-muted">
           {service.summary}
         </p>
 
-        <ul className="mt-5 grid gap-x-6 gap-y-2.5 border-t border-border pt-5 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-x-8 gap-y-3 border-t border-border pt-5 sm:grid-cols-2 xl:grid-cols-3">
           {service.points.map((point) => (
             <li key={point} className="flex items-start gap-2.5">
               <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-light">
