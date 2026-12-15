@@ -16,9 +16,9 @@ import type { Service } from "@/types/service";
 const PAGE_SIZE = 4;
 
 export const metadata: Metadata = {
-  title: "Services — Property Dealing, Payment Plans, SEO & Websites",
+  title: "Digital Services: Websites, SEO & Marketing",
   description:
-    "Property dealing, payment plan creation, SEO, website development, photography and investment advisory from the SarzameenX team in Lahore.",
+    "Website development, SEO, AI automation, email marketing and analytics from SarzameenX, with a specialist focus on real estate.",
 };
 
 export default async function ServicesPage({
@@ -54,7 +54,7 @@ export default async function ServicesPage({
     <main>
       <PageBanner
         title="Our Services"
-        description="Property dealing, payment plans, marketing and websites — handled by our own team."
+        description="Websites, SEO, automation and analytics, handled by our own team."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         contentMaxWidth="720px"
         image="/images/city-lahore-skyline.jpg"
@@ -206,11 +206,11 @@ function ServiceRow({
         {/* Faint circles, so the band has some depth behind the icon. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-white/10"
+          className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-white/[0.08]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 left-24 h-36 w-36 rounded-full bg-white/[0.07]"
+          className="pointer-events-none absolute -bottom-24 right-20 h-44 w-44 rounded-full bg-white/[0.05]"
         />
 
         <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
@@ -239,23 +239,36 @@ function ServiceRow({
         </p>
 
         <ul className="mt-5 grid gap-x-8 gap-y-3 border-t border-border pt-5 sm:grid-cols-2 xl:grid-cols-3">
-          {service.points.map((point) => (
-            <li key={point} className="flex items-start gap-2.5">
-              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-light">
-                <CheckIcon className="h-3 w-3 text-primary" />
-              </span>
-              <span className="text-[12.5px] leading-5 text-text">{point}</span>
-            </li>
-          ))}
+          {service.points.map((point) => {
+            const [label, ...rest] = point.split(": ");
+            const detail = rest.join(": ");
+
+            return (
+              <li key={point} className="flex items-start gap-2.5">
+                <span className="mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                  <CheckIcon className="h-2.5 w-2.5" />
+                </span>
+                <span className="text-[12.5px] leading-[1.55]">
+                  <span className="font-semibold text-heading">{label}</span>
+                  {detail && (
+                    <span className="text-muted">
+                      {" "}
+                      {detail}
+                    </span>
+                  )}
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         <Link
           href={`/services/${service.slug}`}
-          className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-primary transition-colors hover:text-primary-dark"
+          className="group/link -mx-6 -mb-6 mt-6 flex items-center gap-1.5 border-t border-border bg-surface px-6 py-3.5 text-[12.5px] font-bold text-primary transition-colors hover:bg-primary-light sm:-mx-7 sm:-mb-7 sm:px-7"
         >
           Read more about {service.title}
           <svg
-            className="h-3.5 w-3.5"
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -328,7 +341,7 @@ function ServicePager({
       </div>
 
       <p className="text-[11.5px] text-muted">
-        Page {page} of {lastPage} — {total} services in all
+        Page {page} of {lastPage}, {total} services in all
       </p>
     </nav>
   );
