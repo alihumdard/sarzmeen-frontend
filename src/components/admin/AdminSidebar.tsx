@@ -129,13 +129,20 @@ const menuGroups: MenuGroup[] = [
         icon: "message",
         implemented: true,
       },
-      {
-        label: "Newsletter",
-        href: "/admin/newsletter",
-        anyPermission: ["inquiries.view.any"],
-        icon: "message",
-        implemented: true,
-      },
+      /*
+       * Newsletter is hidden for now, at the client's request: with one
+       * subscriber and no listings there is nothing worth sending. The
+       * page and its endpoints stay, so putting this entry back is all
+       * that is needed to bring it out again.
+       *
+       * {
+       *   label: "Newsletter",
+       *   href: "/admin/newsletter",
+       *   anyPermission: ["inquiries.view.any"],
+       *   icon: "message",
+       *   implemented: true,
+       * },
+       */
       {
         label: "Messages",
         href: "/admin/messages",
