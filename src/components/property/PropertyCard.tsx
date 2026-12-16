@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/Icons";
 import { formatListingPrice } from "@/lib/utils/format";
 import type { Property } from "@/types/property";
+import { callHref, whatsappHref } from "@/lib/contactLinks";
 
 type PropertyCardProps = {
   property: Property;
@@ -149,7 +150,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <div className="flex shrink-0 items-center gap-1.5">
             {agent.phone && (
               <a
-                href={`tel:${agent.phone.replace(/\s/g, "")}`}
+                href={callHref}
                 aria-label={`Call ${agent.name}`}
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white"
               >
@@ -159,7 +160,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
             {agent.whatsapp && (
               <a
-                href={`https://wa.me/${agent.whatsapp}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`WhatsApp ${agent.name}`}

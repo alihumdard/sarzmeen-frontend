@@ -12,6 +12,7 @@ import {
   UsersIcon,
   VerifiedTickIcon,
 } from "@/components/ui/Icons";
+import { callHref } from "@/lib/contactLinks";
 
 /* Three rows of three, as on the agents list. */
 const PER_PAGE = 9;
@@ -247,7 +248,7 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
         <div className="flex items-center gap-2">
           {agency.phone && (
             <a
-              href={`tel:${agency.phone.replace(/\s/g, "")}`}
+              href={callHref}
               aria-label={`Call ${agency.name}`}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-text transition-colors hover:border-primary hover:bg-primary-light hover:text-primary"
             >

@@ -257,17 +257,68 @@ function SeoTab({ values, set }: TabProps) {
           <input id="ogImage" value={str(values.ogImage)} onChange={(e) => set("ogImage", e.target.value)} placeholder="https://..." className={adminInputClass} />
         </AdminFormField>
 
-        <AdminFormField label="Google Analytics ID" name="googleAnalyticsId">
-          <input id="googleAnalyticsId" value={str(values.googleAnalyticsId)} onChange={(e) => set("googleAnalyticsId", e.target.value)} placeholder="G-XXXXXXXXXX" className={adminInputClass} />
-        </AdminFormField>
-
-        <AdminFormField label="Google Site Verification" name="googleSiteVerification">
+        <AdminFormField label="Google Site Verification" name="googleSiteVerification" hint="The content value Search Console gives you, or paste its full meta tag in the header code below.">
           <input id="googleSiteVerification" value={str(values.googleSiteVerification)} onChange={(e) => set("googleSiteVerification", e.target.value)} className={adminInputClass} />
         </AdminFormField>
+      </div>
 
-        <AdminFormField label="Facebook Pixel ID" name="facebookPixelId">
-          <input id="facebookPixelId" value={str(values.facebookPixelId)} onChange={(e) => set("facebookPixelId", e.target.value)} className={adminInputClass} />
+      {/*
+        Whole snippets rather than bare ids. Analytics and the Pixel are
+        two of many things a site is asked to carry, and each vendor hands
+        over its own tag: Tag Manager, TikTok, Hotjar, LinkedIn. Pasting
+        what they give is what people expect to do, and it keeps working
+        when a vendor changes its snippet.
+      */}
+      <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <div>
+          <h3 className="text-[13px] font-bold text-gray-900">
+            Tracking &amp; Analytics Code
+          </h3>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-gray-500">
+            Paste the snippets your provider gives you, exactly as they
+            give them, script tags and all. Google Analytics, Google Tag
+            Manager, Facebook Pixel, TikTok Pixel and the rest all go
+            here. They load on every page of the website, and never in
+            this admin panel.
+          </p>
+        </div>
+
+        <AdminFormField
+          label="Header code"
+          name="headerCode"
+          hint="Goes in the page head. Most tags, including Google Analytics and Tag Manager, belong here."
+        >
+          <textarea
+            id="headerCode"
+            value={str(values.headerCode)}
+            onChange={(e) => set("headerCode", e.target.value)}
+            rows={7}
+            spellCheck={false}
+            placeholder="Paste your Google Analytics, Tag Manager or Pixel code here, including the script tags."
+            className={`${adminInputClass} resize-y font-mono text-[11.5px] leading-relaxed`}
+          />
         </AdminFormField>
+
+        <AdminFormField
+          label="Body code"
+          name="bodyCode"
+          hint="Goes just inside the body tag. Tag Manager's noscript block goes here."
+        >
+          <textarea
+            id="bodyCode"
+            value={str(values.bodyCode)}
+            onChange={(e) => set("bodyCode", e.target.value)}
+            rows={5}
+            spellCheck={false}
+            placeholder="Paste any code that belongs just inside the body tag, such as Tag Manager's noscript block."
+            className={`${adminInputClass} resize-y font-mono text-[11.5px] leading-relaxed`}
+          />
+        </AdminFormField>
+
+        <p className="text-[11px] leading-relaxed text-amber-700">
+          Whatever is pasted here runs on every page for every visitor.
+          Only paste code from a provider you trust.
+        </p>
       </div>
 
       <label className="flex cursor-pointer items-center gap-2.5 rounded-lg bg-gray-50 px-3 py-2.5">

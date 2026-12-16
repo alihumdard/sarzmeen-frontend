@@ -19,6 +19,7 @@ import {
 import { serverApi } from "@/lib/api/server";
 import type { AgentDetail } from "@/lib/api/agents";
 import type { Property } from "@/types/property";
+import { callDisplay, callHref, whatsappAbout } from "@/lib/contactLinks";
 
 type AgentPageProps = {
   params: Promise<{ slug: string }>;
@@ -229,16 +230,16 @@ export default async function AgentPage({ params }: AgentPageProps) {
               <div className="mt-5 flex flex-col gap-2.5 border-t border-border pt-5">
                 {agent.phone && (
                   <a
-                    href={`tel:${agent.phone.replace(/\s/g, "")}`}
+                    href={callHref}
                     className="flex items-center justify-center gap-2 rounded-md border border-primary py-2.5 text-[13px] font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                   >
                     <PhoneIcon className="h-4 w-4" />
-                    {agent.phone}
+                    {callDisplay}
                   </a>
                 )}
                 {agent.phone && (
                   <a
-                    href={`https://wa.me/${agent.phone.replace(/[^0-9]/g, "")}`}
+                    href={whatsappAbout(agent.name)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-md border border-[#0f8a3e] bg-[#25D366] py-2.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"

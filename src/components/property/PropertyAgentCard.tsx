@@ -6,6 +6,7 @@ import {
   WhatsAppIcon,
 } from "@/components/ui/Icons";
 import type { PropertyDetail } from "@/types/property";
+import { callHref, whatsappHref } from "@/lib/contactLinks";
 
 type Props = {
   agent: PropertyDetail["agent"];
@@ -67,7 +68,7 @@ export default function PropertyAgentCard({ agent }: Props) {
 
       <div className="mt-4 flex flex-col gap-3">
         <a
-          href={agent.phone ? `tel:${agent.phone.replace(/\s/g, "")}` : "/contact"}
+          href={callHref}
           className="flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-[13px] font-semibold text-white transition-colors hover:bg-primary-dark"
         >
           <PhoneIcon className="h-4 w-4" />
@@ -76,7 +77,7 @@ export default function PropertyAgentCard({ agent }: Props) {
 
         {agent.whatsapp && (
           <a
-            href={`https://wa.me/${agent.whatsapp}`}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center justify-center gap-2 rounded-md border border-[#0f8a3e] py-3 text-[13px] font-semibold text-heading transition-colors hover:bg-[#25D366] hover:text-white"

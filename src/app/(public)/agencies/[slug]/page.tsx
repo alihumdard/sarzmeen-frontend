@@ -18,6 +18,7 @@ import PropertyCard from "@/components/property/PropertyCard";
 import ProfileVideos from "@/components/videos/ProfileVideos";
 import { serverApi } from "@/lib/api/server";
 import type { Property } from "@/types/property";
+import { callDisplay, callHref } from "@/lib/contactLinks";
 
 type AgencyData = {
   id: string;
@@ -115,7 +116,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
   ];
 
   const contactRows = [
-    agency.phone ? { Icon: PhoneIcon, label: "Phone", value: agency.phone, href: `tel:${agency.phone.replace(/\s/g, "")}` } : null,
+    agency.phone ? { Icon: PhoneIcon, label: "Phone", value: callDisplay, href: callHref } : null,
     agency.email ? { Icon: EnvelopeIcon, label: "Email", value: agency.email, href: `mailto:${agency.email}` } : null,
     agency.address ? { Icon: LocationPinIcon, label: "Office", value: agency.address } : null,
     agency.establishedYear ? { Icon: CalendarIcon, label: "Established", value: String(agency.establishedYear) } : null,
@@ -228,7 +229,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                   <div className="mt-4 flex gap-2">
                     {agency.owner.phone && (
                       <a
-                        href={`tel:${agency.owner.phone.replace(/\s/g, "")}`}
+                        href={callHref}
                         className="flex flex-1 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primary-dark"
                       >
                         <PhoneIcon className="h-4 w-4" />
@@ -341,7 +342,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
 
                   {member.phone && (
                     <a
-                      href={`tel:${member.phone.replace(/\s/g, "")}`}
+                      href={callHref}
                       className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-primary-light px-3 py-1.5 text-[12px] font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                     >
                       <PhoneIcon className="h-3.5 w-3.5" />

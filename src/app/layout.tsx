@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 import { getPublicSettings } from "@/lib/siteSettings";
-import SiteAnalytics from "@/components/layout/SiteAnalytics";
+import SiteCode from "@/components/layout/SiteCode";
 import "./globals.css";
 
 /**
@@ -90,17 +90,11 @@ export default async function RootLayout({
             <body suppressHydrationWarning>
                 <AuthProvider>{children}</AuthProvider>
 
-                <SiteAnalytics
-                    googleAnalyticsId={
-                        seo.googleAnalyticsId
-                            ? String(seo.googleAnalyticsId)
-                            : undefined
+                <SiteCode
+                    headerCode={
+                        seo.headerCode ? String(seo.headerCode) : undefined
                     }
-                    facebookPixelId={
-                        seo.facebookPixelId
-                            ? String(seo.facebookPixelId)
-                            : undefined
-                    }
+                    bodyCode={seo.bodyCode ? String(seo.bodyCode) : undefined}
                 />
             </body>
         </html>
