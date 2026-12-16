@@ -307,10 +307,19 @@ export default function NewsletterPage() {
             </p>
           </div>
 
-          {/* A test first: nobody should discover a mistake in 500 inboxes. */}
+          {/*
+            One address, for two jobs: checking the newsletter before it
+            goes out, and sending it to a single person. It was labelled
+            as a test only, so the second use was not apparent.
+          */}
           <div className="rounded-md border border-gray-200 bg-gray-50 p-4">
             <p className="text-[12px] font-semibold text-gray-700">
-              Send yourself a test first
+              Send to one address
+            </p>
+            <p className="mt-1 text-[11px] text-gray-500">
+              Use this to check the newsletter yourself before sending it
+              to everyone, or to send it to a single person. It does not
+              go to the subscriber list.
             </p>
 
             <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
@@ -318,7 +327,7 @@ export default function NewsletterPage() {
                 type="email"
                 value={testEmail}
                 onChange={(e) => setTestEmail(e.target.value)}
-                placeholder="your.email@gmail.com"
+                placeholder="name@gmail.com"
                 className={`${inputClass} sm:flex-1`}
               />
               <button
@@ -327,7 +336,7 @@ export default function NewsletterPage() {
                 disabled={testing || saving}
                 className="h-[42px] shrink-0 rounded-md border border-gray-300 bg-white px-4 text-[12px] font-semibold text-gray-700 transition-colors hover:border-primary hover:text-primary disabled:opacity-50"
               >
-                {testing ? "Sending..." : "Send test"}
+                {testing ? "Sending..." : "Send"}
               </button>
             </div>
           </div>
