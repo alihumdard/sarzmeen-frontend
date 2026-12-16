@@ -36,7 +36,7 @@ export default async function CalculatorPage({
         title="Payment Plan Calculator"
         description="Enter a property's size and rate, choose how you want to pay, and see the full instalment schedule instantly."
         crumbs={[{ label: "Home", href: "/" }, { label: "Calculator" }]}
-        image="/images/contact-banner.jpg"
+        image="/images/agents-banner.jpg"
       />
 
       <section className="py-8 sm:py-10">

@@ -13,6 +13,9 @@ import {
   VerifiedTickIcon,
 } from "@/components/ui/Icons";
 
+/* Three rows of three. */
+const PER_PAGE = 9;
+
 export default function AgentsContent() {
   const router = useRouter();
   const pathname = usePathname();
@@ -31,7 +34,7 @@ export default function AgentsContent() {
 
   useEffect(() => {
     setLoading(true);
-    listAgents({ q: qParam, city: cityParam, page: pageParam, per_page: 12 })
+    listAgents({ q: qParam, city: cityParam, page: pageParam, per_page: PER_PAGE })
       .then((res) => {
         setAgents(res.data);
         setTotal(res.meta.total);
@@ -123,7 +126,18 @@ export default function AgentsContent() {
 
               {/* Pagination */}
               {lastPage > 1 && (
-                <div className="mt-8 flex items-center justify-center gap-2">
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    onClick={() => {
+                      updateParams({ page: pageParam - 1 });
+                      window.scrollTo({ top: 400, behavior: "smooth" });
+                    }}
+                    disabled={pageParam <= 1}
+                    className="h-9 rounded-md border border-border bg-white px-3 text-[13px] font-semibold text-heading transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-heading"
+                  >
+                    Prev
+                  </button>
+
                   {Array.from({ length: lastPage }, (_, i) => i + 1).map((p) => (
                     <button
                       key={p}
@@ -140,6 +154,17 @@ export default function AgentsContent() {
                       {p}
                     </button>
                   ))}
+
+                  <button
+                    onClick={() => {
+                      updateParams({ page: pageParam + 1 });
+                      window.scrollTo({ top: 400, behavior: "smooth" });
+                    }}
+                    disabled={pageParam >= lastPage}
+                    className="h-9 rounded-md border border-border bg-white px-3 text-[13px] font-semibold text-heading transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-heading"
+                  >
+                    Next
+                  </button>
                 </div>
               )}
             </>
@@ -180,8 +205,17 @@ function AgentApiCard({ agent }: { agent: AgentListItem }) {
             {agent.avatar ? (
               <SafeImage src={agent.avatar} alt={agent.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary-light text-[18px] font-bold text-primary">
-                {agent.name.charAt(0)}
+              /* No photo yet: the SarzameenX mark, which says whose
+                 directory this is, rather than a bare initial. */
+              <div className="flex h-full w-full items-center justify-center bg-primary-light p-2.5">
+                <SafeImage
+                  src="/logos/sarzmeenx-icon.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
               </div>
             )}
           </div>

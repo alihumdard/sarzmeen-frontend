@@ -93,8 +93,17 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
             {agency.logo ? (
               <SafeImage src={agency.logo} alt={agency.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary-light text-[18px] font-bold text-primary">
-                {agency.name.charAt(0)}
+              /* No logo yet: the SarzameenX mark, which says whose
+                 directory this is, rather than a bare initial. */
+              <div className="flex h-full w-full items-center justify-center bg-primary-light p-2.5">
+                <SafeImage
+                  src="/logos/sarzmeenx-icon.png"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
               </div>
             )}
           </div>
