@@ -118,19 +118,19 @@ export default async function ContactPage() {
         image="/images/contact-banner.jpg"
       />
 
-      <section className="bg-white py-8 sm:py-10">
+      <section className="bg-surface py-8 sm:py-10">
         <div className="container-page">
-          {/* items-start: without it the grid stretches both cards to the
-              taller one's height, so the short thank-you panel left a tall
-              empty space under itself once the form was submitted. */}
-          <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_0.95fr]">
+          {/* The cards share a height again. The confirmation centres
+              itself inside the left card rather than sitting at the top of
+              it, which is what left the empty band underneath. */}
+          <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
             {/* Send Us a Message */}
-            <section className="rounded-lg border border-border bg-white p-5 shadow-[0_12px_34px_rgba(15,35,28,0.08)] sm:p-6">
+            <section className="rounded-xl border border-primary/15 bg-white p-5 shadow-[0_14px_38px_rgba(15,35,28,0.10)] sm:p-6">
               <ContactForm />
             </section>
 
             {/* Get In Touch */}
-            <aside className="rounded-lg border border-border bg-white p-5 shadow-[0_12px_34px_rgba(15,35,28,0.08)] sm:p-6">
+            <aside className="rounded-xl border border-primary/15 bg-white p-5 shadow-[0_14px_38px_rgba(15,35,28,0.10)] sm:p-6">
               <h2 className="text-[20px] font-bold text-heading">
                 Get In Touch
               </h2>
@@ -190,7 +190,7 @@ export default async function ContactPage() {
           </div>
 
           {/* Why Contact SarzameenX */}
-          <section className="mt-6 rounded-lg border border-primary/10 bg-surface p-5 sm:p-6">
+          <section className="mt-6 rounded-xl border border-primary/15 bg-white p-5 shadow-[0_14px_38px_rgba(15,35,28,0.10)] sm:p-6">
             <h2 className="text-center text-[18px] font-bold text-heading">
               Why Contact SarzameenX?
             </h2>
@@ -198,7 +198,7 @@ export default async function ContactPage() {
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {reasons.map(({ Icon, title, text }) => (
                 <div key={title} className="flex items-start gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
