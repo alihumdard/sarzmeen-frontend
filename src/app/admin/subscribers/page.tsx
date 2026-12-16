@@ -314,7 +314,10 @@ export default function SubscribersPage() {
         <div
           role="status"
           className={[
-            "fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md px-4 py-2.5 text-[12px] font-semibold text-white shadow-lg",
+            /* Top right, clear of the sticky header: centred at the
+               bottom it landed on the footer and read as part of the
+               page rather than as a notice. */
+            "fixed right-4 top-20 z-[60] max-w-[min(360px,calc(100vw-2rem))] rounded-lg px-4 py-3 text-[12.5px] font-semibold text-white shadow-[0_10px_30px_rgba(15,23,42,0.25)]",
             toast.kind === "success" ? "bg-emerald-600" : "bg-red-600",
           ].join(" ")}
         >
