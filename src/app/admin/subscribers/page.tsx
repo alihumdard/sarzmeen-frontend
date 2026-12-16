@@ -36,7 +36,7 @@ const sourceClasses: Record<string, string> = {
   blog: "bg-amber-50 text-amber-600",
 };
 
-const itemsPerPage = 20;
+const itemsPerPage = 12;
 
 export default function SubscribersPage() {
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
