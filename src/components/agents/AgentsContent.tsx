@@ -3,6 +3,7 @@
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useState, useEffect, useTransition } from "react";
 import SafeImage from "@/components/ui/SafeImage";
+import InitialAvatar from "@/components/ui/InitialAvatar";
 import Link from "next/link";
 import { listAgents, type AgentListItem } from "@/lib/api/agents";
 import {
@@ -205,18 +206,7 @@ function AgentApiCard({ agent }: { agent: AgentListItem }) {
             {agent.avatar ? (
               <SafeImage src={agent.avatar} alt={agent.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              /* No photo yet: the SarzameenX mark, which says whose
-                 directory this is, rather than a bare initial. */
-              <div className="flex h-full w-full items-center justify-center bg-primary-light p-2.5">
-                <SafeImage
-                  src="/logos/sarzmeenx-icon.png"
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain"
-                  unoptimized
-                />
-              </div>
+              <InitialAvatar name={agent.name} letters={2} className="text-[15px]" />
             )}
           </div>
 

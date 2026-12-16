@@ -13,6 +13,9 @@ import {
   VerifiedTickIcon,
 } from "@/components/ui/Icons";
 
+/* Three rows of three, as on the agents list. */
+const PER_PAGE = 9;
+
 export const metadata: Metadata = {
   title: "Real Estate Agencies",
   description:
@@ -30,6 +33,7 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
   if (city) qs.set("city", city);
   if (q) qs.set("q", q);
   if (page) qs.set("page", page);
+  qs.set("per_page", String(PER_PAGE));
   const query = qs.toString();
 
   const res = await serverApi<{
@@ -39,6 +43,19 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
 
   const results = res.data;
   const total = res.meta.total;
+  const lastPage = Math.max(1, res.meta.last_page ?? 1);
+  const currentPage = res.meta.current_page ?? 1;
+
+  /* Carries the city and search terms across a page change, so paging
+     does not quietly drop the filters. */
+  const pageHref = (p: number) => {
+    const next = new URLSearchParams();
+    if (city) next.set("city", city);
+    if (q) next.set("q", q);
+    if (p > 1) next.set("page", String(p));
+    const s = next.toString();
+    return s ? `/agencies?${s}` : "/agencies";
+  };
 
   return (
     <main>
@@ -57,11 +74,56 @@ export default async function AgenciesPage({ searchParams }: AgenciesPageProps) 
       <section className="bg-primary-light/25 py-8">
         <div className="container-page">
           {results.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((agency) => (
-                <AgencyApiCard key={agency.id} agency={agency} />
-              ))}
-            </div>
+            <>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {results.map((agency) => (
+                  <AgencyApiCard key={agency.id} agency={agency} />
+                ))}
+              </div>
+
+              {/* The API was already paging; nothing on screen moved
+                  between pages, so every agency appeared at once. */}
+              {lastPage > 1 && (
+                <nav
+                  aria-label="Agency pages"
+                  className="mt-8 flex flex-wrap items-center justify-center gap-2"
+                >
+                  {currentPage > 1 && (
+                    <Link
+                      href={pageHref(currentPage - 1)}
+                      className="flex h-9 items-center rounded-md border border-border bg-white px-3 text-[13px] font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
+                    >
+                      Prev
+                    </Link>
+                  )}
+
+                  {Array.from({ length: lastPage }, (_, i) => i + 1).map((p) => (
+                    <Link
+                      key={p}
+                      href={pageHref(p)}
+                      aria-current={p === currentPage ? "page" : undefined}
+                      className={[
+                        "flex h-9 min-w-[36px] items-center justify-center rounded-md px-3 text-[13px] font-semibold transition-colors",
+                        p === currentPage
+                          ? "bg-primary text-white"
+                          : "border border-border bg-white text-heading hover:border-primary hover:text-primary",
+                      ].join(" ")}
+                    >
+                      {p}
+                    </Link>
+                  ))}
+
+                  {currentPage < lastPage && (
+                    <Link
+                      href={pageHref(currentPage + 1)}
+                      className="flex h-9 items-center rounded-md border border-border bg-white px-3 text-[13px] font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
+                    >
+                      Next
+                    </Link>
+                  )}
+                </nav>
+              )}
+            </>
           ) : (
             <div className="rounded-xl border border-primary/15 bg-white py-16 text-center shadow-[0_1px_3px_rgba(15,35,28,0.06)]">
               <p className="text-[15px] font-semibold text-heading">
@@ -93,8 +155,8 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
             {agency.logo ? (
               <SafeImage src={agency.logo} alt={agency.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              /* No logo yet: the SarzameenX mark, which says whose
-                 directory this is, rather than a bare initial. */
+              /* The client's choice for now: the SarzameenX mark where
+                 an agency has not supplied a logo. */
               <div className="flex h-full w-full items-center justify-center bg-primary-light p-2.5">
                 <SafeImage
                   src="/logos/sarzmeenx-icon.png"
