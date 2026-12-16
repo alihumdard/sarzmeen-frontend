@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 import { getPublicSettings } from "@/lib/siteSettings";
+import SiteAnalytics from "@/components/layout/SiteAnalytics";
 import "./globals.css";
 
 /**
@@ -56,7 +57,10 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const appearance = await getPublicSettings("appearance");
+    const [appearance, seo] = await Promise.all([
+        getPublicSettings("appearance"),
+        getPublicSettings("seo"),
+    ]);
 
     // Brand colours override the stylesheet defaults without a rebuild.
     const brandVars = [
@@ -85,6 +89,19 @@ export default async function RootLayout({
              */}
             <body suppressHydrationWarning>
                 <AuthProvider>{children}</AuthProvider>
+
+                <SiteAnalytics
+                    googleAnalyticsId={
+                        seo.googleAnalyticsId
+                            ? String(seo.googleAnalyticsId)
+                            : undefined
+                    }
+                    facebookPixelId={
+                        seo.facebookPixelId
+                            ? String(seo.facebookPixelId)
+                            : undefined
+                    }
+                />
             </body>
         </html>
     );
