@@ -13,6 +13,7 @@ type Campaign = {
   body: string;
   status: "draft" | "sending" | "sent" | "failed";
   recipients: number;
+  singleSends: number;
   sentAt: string | null;
   author: string | null;
   createdAt: string | null;
@@ -48,18 +49,14 @@ export default function NewsletterPage() {
   const [testEmail, setTestEmail] = useState("");
   const [testing, setTesting] = useState(false);
   const [confirmSend, setConfirmSend] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState<Campaign | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [sending, setSending] = useState(false);
 
   const [toast, setToast] = useState<{
     kind: "success" | "error";
     text: string;
   } | null>(null);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 4000);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -84,6 +81,20 @@ export default function NewsletterPage() {
     load(controller.signal);
     return () => controller.abort();
   }, [load]);
+
+  /*
+   * The send happens on a queue, so the row sits at "Sending" until the
+   * worker finishes. Without this the screen kept showing that state
+   * long after the mail had gone, and looked stuck.
+   */
+  const sendingNow = campaigns.some((c) => c.status === "sending");
+
+  useEffect(() => {
+    if (!sendingNow) return;
+
+    const t = setInterval(() => load(), 4000);
+    return () => clearInterval(t);
+  }, [sendingNow, load]);
 
   function message(err: unknown, fallback: string) {
     return err instanceof Error && err.message ? err.message : fallback;
@@ -173,6 +184,28 @@ export default function NewsletterPage() {
     }
   }
 
+  async function deleteDraft(c: Campaign) {
+    setDeleting(true);
+    try {
+      await api(`/admin/campaigns/${c.id}`, { method: "DELETE" });
+
+      // Clear the editor too if this was the draft open in it.
+      if (draftId === c.id) {
+        setDraftId(null);
+        setSubject("");
+        setBody("");
+      }
+
+      setConfirmDelete(null);
+      await load();
+      setToast({ kind: "success", text: "Draft deleted." });
+    } catch (err) {
+      setToast({ kind: "error", text: message(err, "Could not delete it.") });
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   function editDraft(c: Campaign) {
     setDraftId(c.id);
     setSubject(c.subject);
@@ -199,27 +232,52 @@ export default function NewsletterPage() {
     {
       key: "status",
       label: "Status",
-      width: "110px",
-      render: (c) => (
-        <span
-          className={[
-            "inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold",
-            statusClasses[c.status],
-          ].join(" ")}
-        >
-          {statusLabels[c.status]}
-        </span>
-      ),
+      width: "130px",
+      render: (c) => {
+        /* A draft that has been sent to individual addresses is not
+           untouched, and showing it as "Draft" read as though nothing
+           had gone out. */
+        const singleOnly = c.status === "draft" && c.singleSends > 0;
+
+        return (
+          <span
+            className={[
+              "inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold",
+              singleOnly
+                ? "bg-blue-50 text-blue-600"
+                : statusClasses[c.status],
+            ].join(" ")}
+          >
+            {singleOnly ? "Not sent to list" : statusLabels[c.status]}
+          </span>
+        );
+      },
     },
     {
       key: "recipients",
       label: "Sent to",
-      width: "100px",
-      render: (c) => (
-        <span className="text-[12px] text-gray-600">
-          {c.status === "sent" ? c.recipients.toLocaleString() : "—"}
-        </span>
-      ),
+      width: "150px",
+      render: (c) => {
+        if (c.status === "sent") {
+          return (
+            <span className="text-[12px] text-gray-600">
+              {c.recipients.toLocaleString()}{" "}
+              {c.recipients === 1 ? "subscriber" : "subscribers"}
+            </span>
+          );
+        }
+
+        if (c.singleSends > 0) {
+          return (
+            <span className="text-[12px] text-gray-600">
+              {c.singleSends} single{" "}
+              {c.singleSends === 1 ? "send" : "sends"}
+            </span>
+          );
+        }
+
+        return <span className="text-[12px] text-gray-400">—</span>;
+      },
     },
     {
       key: "sentAt",
@@ -234,17 +292,28 @@ export default function NewsletterPage() {
     {
       key: "actions",
       label: "",
-      width: "90px",
+      width: "140px",
       align: "right",
       render: (c) =>
+        /* Only a draft: a sent newsletter is the record of what people
+           received, so it is neither editable nor removable. */
         c.status === "draft" ? (
-          <button
-            type="button"
-            onClick={() => editDraft(c)}
-            className="text-[11.5px] font-semibold text-primary transition-colors hover:underline"
-          >
-            Edit
-          </button>
+          <div className="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => editDraft(c)}
+              className="text-[11.5px] font-semibold text-primary transition-colors hover:underline"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(c)}
+              className="text-[11.5px] font-semibold text-red-600 transition-colors hover:underline"
+            >
+              Delete
+            </button>
+          </div>
         ) : null,
     },
   ];
@@ -397,6 +466,38 @@ export default function NewsletterPage() {
         />
       </section>
 
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-xl">
+            <h2 className="text-[15px] font-bold text-gray-900">
+              Delete this draft?
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-gray-600">
+              &ldquo;{confirmDelete.subject}&rdquo; will be removed. It has
+              not gone to the subscriber list.
+            </p>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmDelete(null)}
+                className="rounded-md border border-gray-200 px-4 py-2 text-[12px] font-semibold text-gray-600 transition-colors hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => deleteDraft(confirmDelete)}
+                className="rounded-md bg-red-600 px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+              >
+                {deleting ? "Deleting..." : "Delete"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {confirmSend && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-xl">
@@ -430,18 +531,71 @@ export default function NewsletterPage() {
         </div>
       )}
 
+      {/*
+        A dialog rather than a strip along an edge. Sending mail is not a
+        background detail: as a toast it either covered the heading or ran
+        off the screen, and it disappeared before it had been read.
+      */}
       {toast && (
         <div
-          role="status"
-          className={[
-            /* Centred under the sticky header. At the bottom it landed
-               on the footer, and pinned to the right edge it ran off
-               the screen and cut the text. */
-            "fixed left-1/2 top-24 z-[60] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg px-5 py-3 text-center text-[12.5px] font-semibold text-white shadow-[0_10px_30px_rgba(15,23,42,0.25)]",
-            toast.kind === "success" ? "bg-emerald-600" : "bg-red-600",
-          ].join(" ")}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4"
+          onClick={() => setToast(null)}
         >
-          {toast.text}
+          <div
+            role="alertdialog"
+            aria-live="assertive"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-[0_24px_60px_rgba(15,23,42,0.3)]"
+          >
+            <span
+              className={[
+                "mx-auto flex h-14 w-14 items-center justify-center rounded-full",
+                toast.kind === "success"
+                  ? "bg-emerald-50 text-emerald-600"
+                  : "bg-red-50 text-red-600",
+              ].join(" ")}
+            >
+              {toast.kind === "success" ? (
+                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+                  <path
+                    d="m5 13 4 4L19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+                  <path
+                    d="M12 8v5m0 3.5h.01"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              )}
+            </span>
+
+            <p className="mt-4 text-[14px] font-semibold leading-relaxed text-gray-900">
+              {toast.text}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-5 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              OK
+            </button>
+          </div>
         </div>
       )}
     </div>
