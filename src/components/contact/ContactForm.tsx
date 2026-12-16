@@ -3,6 +3,11 @@
 import { FormEvent, useState } from "react";
 import Dropdown from "@/components/ui/Dropdown";
 import { CheckIcon, SendIcon } from "@/components/ui/Icons";
+import {
+  phoneDigits,
+  phoneDisplay,
+  whatsappNumber,
+} from "@/constants/contact";
 import { submitInquiry, InquiryError } from "@/lib/api/inquiries";
 
 const interestOptions = [
@@ -87,23 +92,56 @@ export default function ContactForm() {
    */
   if (success) {
     return (
-      <div className="flex min-h-[460px] flex-col items-center justify-center py-6 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-          <CheckIcon className="h-6 w-6" />
+      <div className="flex min-h-[460px] flex-col items-center justify-center py-8 text-center">
+        {/* Two rings around the tick, so it carries the panel rather than
+            floating in the middle of a large empty card. */}
+        <span className="relative flex h-20 w-20 items-center justify-center">
+          <span className="absolute inset-0 rounded-full bg-primary/5" />
+          <span className="absolute inset-[10px] rounded-full bg-primary/10" />
+          <CheckIcon className="relative h-9 w-9 text-primary" />
         </span>
 
-        <h2 className="mt-4 text-[20px] font-bold text-heading">
+        <h2 className="mt-6 text-[24px] font-bold tracking-tight text-heading">
           Thank you for your message
         </h2>
-        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
-          We have received your enquiry and our team will get back to you
+        <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted">
+          We have received your enquiry. Our team will get back to you
           shortly, usually within one working day.
         </p>
+
+        {/* A short wait is easier to accept with a faster route offered
+            beside it, and the hours say when an answer is realistic. */}
+        <div className="mt-8 w-full max-w-sm rounded-lg border border-border bg-surface p-4">
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-heading">
+            Need an answer sooner?
+          </p>
+
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-primary-dark"
+            >
+              WhatsApp us
+            </a>
+            <a
+              href={`tel:+${phoneDigits}`}
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-white px-4 py-2.5 text-[12.5px] font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
+            >
+              {phoneDisplay}
+            </a>
+          </div>
+
+          <p className="mt-3 text-[11.5px] text-muted">
+            Monday to Saturday, 9:00 AM to 7:00 PM
+          </p>
+        </div>
 
         <button
           type="button"
           onClick={() => setSuccess(false)}
-          className="mt-5 inline-flex items-center justify-center rounded-md border border-primary/25 px-4 py-2 text-[12.5px] font-semibold text-primary transition-colors hover:bg-primary/5"
+          className="mt-6 text-[12.5px] font-semibold text-primary transition-colors hover:underline"
         >
           Send another message
         </button>
