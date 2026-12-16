@@ -7,15 +7,17 @@
  * colour derived from the name give each card its own look without
  * claiming anything untrue.
  */
+/* -100 backgrounds with -800 text. The -50 shades this started with
+   were so pale that the circles read as empty on a white card. */
 const palettes = [
-  "bg-emerald-50 text-emerald-700",
-  "bg-blue-50 text-blue-700",
-  "bg-amber-50 text-amber-700",
-  "bg-violet-50 text-violet-700",
-  "bg-rose-50 text-rose-700",
-  "bg-teal-50 text-teal-700",
-  "bg-indigo-50 text-indigo-700",
-  "bg-orange-50 text-orange-700",
+  "bg-emerald-100 text-emerald-800",
+  "bg-blue-100 text-blue-800",
+  "bg-amber-100 text-amber-800",
+  "bg-violet-100 text-violet-800",
+  "bg-rose-100 text-rose-800",
+  "bg-teal-100 text-teal-800",
+  "bg-indigo-100 text-indigo-800",
+  "bg-orange-100 text-orange-800",
 ];
 
 /** Same name, same colour, on every page and every render. */
