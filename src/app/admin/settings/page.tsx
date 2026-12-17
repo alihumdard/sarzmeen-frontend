@@ -48,12 +48,6 @@ export default function SettingsPage() {
     load(activeTab);
   }, [activeTab, load]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 3000);
-    return () => clearTimeout(t);
-  }, [toast]);
-
   const set = (key: string, value: string | number | boolean) => {
     setValues((cur) => ({ ...cur, [key]: value }));
     setDirty(true);
@@ -150,15 +144,71 @@ export default function SettingsPage() {
         )}
       </div>
 
+      {/*
+        A dialog rather than a strip in the corner, matching the other
+        admin screens. Tucked at the bottom right it sat on the footer
+        and could disappear before it had been read.
+      */}
       {toast && (
         <div
-          role="status"
-          aria-live="polite"
-          className={`fixed bottom-6 right-6 z-50 rounded-lg px-4 py-3 text-[12px] font-semibold shadow-lg ${
-            toast.kind === "success" ? "bg-emerald-600 text-white" : "bg-red-600 text-white"
-          }`}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4"
+          onClick={() => setToast(null)}
         >
-          {toast.text}
+          <div
+            role="alertdialog"
+            aria-live="assertive"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-[0_24px_60px_rgba(15,23,42,0.3)]"
+          >
+            <span
+              className={[
+                "mx-auto flex h-14 w-14 items-center justify-center rounded-full",
+                toast.kind === "success"
+                  ? "bg-emerald-50 text-emerald-600"
+                  : "bg-red-50 text-red-600",
+              ].join(" ")}
+            >
+              {toast.kind === "success" ? (
+                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+                  <path
+                    d="m5 13 4 4L19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
+                  <path
+                    d="M12 8v5m0 3.5h.01"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              )}
+            </span>
+
+            <p className="mt-4 text-[14px] font-semibold leading-relaxed text-gray-900">
+              {toast.text}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-5 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              OK
+            </button>
+          </div>
         </div>
       )}
     </div>
