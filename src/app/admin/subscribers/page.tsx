@@ -318,46 +318,53 @@ export default function SubscribersPage() {
             role="alertdialog"
             aria-live="assertive"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-[0_24px_60px_rgba(15,23,42,0.3)]"
+            className="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-[0_24px_60px_rgba(15,23,42,0.3)]"
           >
-            <span
-              className={[
-                "mx-auto flex h-14 w-14 items-center justify-center rounded-full",
-                toast.kind === "success"
-                  ? "bg-emerald-50 text-emerald-600"
-                  : "bg-red-50 text-red-600",
-              ].join(" ")}
-            >
-              {toast.kind === "success" ? (
-                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
-                  <path
-                    d="m5 13 4 4L19 7"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
-                  <path
-                    d="M12 8v5m0 3.5h.01"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="9"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                </svg>
-              )}
+            {/* Two rings around a solid disc, so the mark carries the
+                dialog instead of floating in a pale circle. */}
+            <span className="relative mx-auto flex h-20 w-20 items-center justify-center">
+              <span
+                className={[
+                  "absolute inset-0 rounded-full",
+                  toast.kind === "success" ? "bg-emerald-50" : "bg-red-50",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "absolute inset-[9px] rounded-full",
+                  toast.kind === "success" ? "bg-emerald-100" : "bg-red-100",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "relative flex h-11 w-11 items-center justify-center rounded-full text-white shadow-sm",
+                  toast.kind === "success" ? "bg-emerald-600" : "bg-red-600",
+                ].join(" ")}
+              >
+                {toast.kind === "success" ? (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+                    <path
+                      d="m5 13 4 4L19 7"
+                      stroke="currentColor"
+                      strokeWidth="2.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+                    <path
+                      d="M12 7v6m0 3.5h.01"
+                      stroke="currentColor"
+                      strokeWidth="2.75"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                )}
+              </span>
             </span>
 
-            <p className="mt-4 text-[14px] font-semibold leading-relaxed text-gray-900">
+            <p className="mt-5 text-[15px] font-semibold leading-relaxed text-gray-900">
               {toast.text}
             </p>
 
