@@ -97,7 +97,10 @@ const office = {
   city: "Lahore Office",
   addressLines: officeAddressLines,
   phone: phoneDisplay,
-  image: "/images/city-1.jpg",
+  /* Minar-e-Pakistan over the Lahore skyline, rather than the
+     anonymous towers that were here: a visitor should recognise the
+     city the office is in. */
+  image: "/images/city-lahore-skyline.jpg",
 };
 
 

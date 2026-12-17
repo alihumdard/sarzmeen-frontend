@@ -97,8 +97,8 @@ export default function Footer() {
                 Don&apos;t Miss Out on the Best Deals!
               </p>
               <p className="text-[12px] text-white/85">
-                Subscribe for the latest Lahore property listings and price
-                updates.
+                Subscribe for the latest property listings and price
+                updates from across Pakistan.
               </p>
             </div>
           </div>
@@ -149,9 +149,12 @@ export default function Footer() {
             </Link>
 
             <p className="mt-3 text-[13px] leading-relaxed text-white/60">
-              SarzameenX is Lahore&apos;s trusted real estate platform,
-              connecting buyers and sellers with verified listings and
-              genuine agents.
+              {/* Pakistan rather than Lahore: the listings and the
+                  agencies span the country, and a large share of buyers
+                  are Pakistanis abroad who read this first. */}
+              SarzameenX is Pakistan&apos;s trusted real estate platform,
+              connecting buyers, sellers and overseas Pakistanis with
+              verified listings and genuine agents nationwide.
             </p>
 
             {/* Six to a row, so the ten break 6 + 4 rather than wherever
