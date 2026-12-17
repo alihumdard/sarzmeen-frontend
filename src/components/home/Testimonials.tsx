@@ -172,7 +172,11 @@ export default function Testimonials() {
         setTestimonials(
           res.data.map((t) => ({
             id: String(t.id),
-            avatar: t.avatar || "/images/avatars/default.jpg",
+            /* Left empty on purpose. Filling it with a placeholder path
+               meant the card never took the "no photo" branch, and the
+               file it pointed at does not exist, so every review showed
+               a broken-image initial instead of the mark. */
+            avatar: t.avatar,
             name: t.name,
             city: t.city,
             rating: t.rating,
@@ -286,18 +290,16 @@ export default function Testimonials() {
                       className="object-cover"
                     />
                   ) : (
-                    /* The client's choice: the SarzameenX mark where a
-                 reviewer has no photo. */
-              <div className="flex h-full w-full items-center justify-center bg-white p-1.5">
-                <SafeImage
-                  src="/logos/sarzmeenx-icon.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-contain"
-                  unoptimized
-                />
-              </div>
+                    <div className="flex h-full w-full items-center justify-center bg-white p-[3px]">
+                      <SafeImage
+                        src="/logos/sarzmeenx-icon.png"
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="h-full w-full object-contain"
+                        unoptimized
+                      />
+                    </div>
                   )}
                 </div>
               ))}
