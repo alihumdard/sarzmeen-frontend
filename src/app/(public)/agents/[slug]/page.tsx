@@ -20,6 +20,7 @@ import { serverApi } from "@/lib/api/server";
 import type { AgentDetail } from "@/lib/api/agents";
 import type { Property } from "@/types/property";
 import { callDisplay, callHref, whatsappAbout } from "@/lib/contactLinks";
+import InitialAvatar from "@/components/ui/InitialAvatar";
 
 type AgentPageProps = {
   params: Promise<{ slug: string }>;
@@ -119,9 +120,9 @@ export default async function AgentPage({ params }: AgentPageProps) {
                   {agent.avatar ? (
                     <SafeImage src={agent.avatar} alt={agent.name} fill sizes="96px" className="object-cover" unoptimized />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-primary-light text-[28px] font-bold text-primary">
-                      {agent.name.charAt(0)}
-                    </div>
+                    /* Same two letters and colour as the listing card,
+                       so a profile is recognisable from the list. */
+                    <InitialAvatar name={agent.name} letters={2} className="text-[26px]" />
                   )}
                 </div>
 

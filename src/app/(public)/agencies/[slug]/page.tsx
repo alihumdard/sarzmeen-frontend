@@ -19,6 +19,7 @@ import ProfileVideos from "@/components/videos/ProfileVideos";
 import { serverApi } from "@/lib/api/server";
 import type { Property } from "@/types/property";
 import { callDisplay, callHref } from "@/lib/contactLinks";
+import InitialAvatar from "@/components/ui/InitialAvatar";
 
 type AgencyData = {
   id: string;
@@ -147,8 +148,17 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                   {agency.logo ? (
                     <SafeImage src={agency.logo} alt={agency.name} fill sizes="96px" className="object-cover" unoptimized />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-primary-light text-[28px] font-bold text-primary">
-                      {agency.name.charAt(0)}
+                    /* The client's choice for now: the SarzameenX mark
+                       where an agency has not supplied a logo. */
+                    <div className="flex h-full w-full items-center justify-center bg-primary-light p-4">
+                      <SafeImage
+                        src="/logos/sarzmeenx-icon.png"
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="h-full w-full object-contain"
+                        unoptimized
+                      />
                     </div>
                   )}
                 </div>
@@ -215,9 +225,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                       {agency.owner.avatar ? (
                         <SafeImage src={agency.owner.avatar} alt={agency.owner.name} fill sizes="64px" className="object-cover" unoptimized />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-primary-light text-[20px] font-bold text-primary">
-                          {agency.owner.name.charAt(0)}
-                        </div>
+                        <InitialAvatar name={agency.owner.name} letters={2} className="text-[17px]" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -331,9 +339,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                       {member.avatar ? (
                         <SafeImage src={member.avatar} alt={member.name} fill sizes="80px" className="object-cover" unoptimized />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-primary-light text-[22px] font-bold text-primary">
-                          {member.name.charAt(0)}
-                        </div>
+                        <InitialAvatar name={member.name} letters={2} className="text-[20px]" />
                       )}
                     </div>
                     <p className="mt-3 text-[14px] font-bold text-heading">{member.name}</p>
