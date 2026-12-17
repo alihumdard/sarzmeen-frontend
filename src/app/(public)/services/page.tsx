@@ -54,7 +54,13 @@ export default async function ServicesPage({
     <main>
       <PageBanner
         title="Our Services"
-        description="Websites, SEO, automation and analytics, handled by our own team."
+        /*
+          Every service, named. Four of eleven were listed, so the banner
+          read as the whole offering while most of it sat unmentioned
+          until somebody scrolled. Lead generation leads, as the client
+          asked: it is the work closest to what this site is for.
+        */
+        description="Real estate lead generation and paid ads, real estate marketing, websites, SEO, AI and business automation, web applications, analytics and conversion, email marketing, content and video, UI/UX design, and social media management."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         contentMaxWidth="720px"
         image="/images/city-lahore-skyline.jpg"
