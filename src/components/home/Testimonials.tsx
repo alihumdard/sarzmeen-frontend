@@ -83,7 +83,18 @@ function ReviewCard({ testimonial }: { testimonial: Testimonial }) {
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gray-200 text-xs font-semibold text-gray-500">{testimonial.name?.charAt(0)?.toUpperCase()}</div>
+              /* The client's choice: the SarzameenX mark where a
+                 reviewer has no photo. */
+              <div className="flex h-full w-full items-center justify-center bg-white p-1.5">
+                <SafeImage
+                  src="/logos/sarzmeenx-icon.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
+              </div>
             )}
           </div>
           <div className="min-w-0">
@@ -261,7 +272,18 @@ export default function Testimonials() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gray-200 text-xs font-semibold text-gray-500">{testimonial.name?.charAt(0)?.toUpperCase()}</div>
+                    /* The client's choice: the SarzameenX mark where a
+                 reviewer has no photo. */
+              <div className="flex h-full w-full items-center justify-center bg-white p-1.5">
+                <SafeImage
+                  src="/logos/sarzmeenx-icon.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
+              </div>
                   )}
                 </div>
               ))}
