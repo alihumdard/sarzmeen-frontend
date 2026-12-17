@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/Icons";
 import Carousel from "@/components/ui/Carousel";
 import WriteReviewModal from "@/components/home/WriteReviewModal";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 
 type Testimonial = {
   id: string;
@@ -97,18 +98,7 @@ function ReviewCard({ testimonial }: { testimonial: Testimonial }) {
                 className="object-cover"
               />
             ) : (
-              /* The client's choice: the SarzameenX mark where a
-                 reviewer has no photo. */
-              <div className="flex h-full w-full items-center justify-center bg-white p-1.5">
-                <SafeImage
-                  src="/logos/sarzmeenx-icon.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-contain"
-                  unoptimized
-                />
-              </div>
+              <MarkAvatar size={40} background="bg-white" className="p-1.5" />
             )}
           </div>
           <div className="min-w-0">
@@ -290,16 +280,7 @@ export default function Testimonials() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-white p-[3px]">
-                      <SafeImage
-                        src="/logos/sarzmeenx-icon.png"
-                        alt=""
-                        width={28}
-                        height={28}
-                        className="h-full w-full object-contain"
-                        unoptimized
-                      />
-                    </div>
+                    <MarkAvatar size={28} background="bg-white" className="p-[3px]" />
                   )}
                 </div>
               ))}

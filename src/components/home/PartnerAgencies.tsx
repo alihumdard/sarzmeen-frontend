@@ -6,6 +6,7 @@ import Link from "next/link";
 import Carousel from "@/components/ui/Carousel";
 import { LocationPinIcon } from "@/components/ui/Icons";
 import { listAgencies, type AgencyListItem } from "@/lib/api/agencies";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 
 function PartnerAgencyCard({ agency }: { agency: AgencyListItem }) {
   return (
@@ -17,18 +18,7 @@ function PartnerAgencyCard({ agency }: { agency: AgencyListItem }) {
         {agency.logo ? (
           <SafeImage src={agency.logo} alt={agency.name} fill sizes="56px" className="object-cover" unoptimized />
         ) : (
-          /* The client's choice for now: the SarzameenX mark where an
-             agency has not supplied a logo. */
-          <div className="flex h-full w-full items-center justify-center bg-primary-light p-2">
-            <SafeImage
-              src="/logos/sarzmeenx-icon.png"
-              alt=""
-              width={56}
-              height={56}
-              className="h-full w-full object-contain"
-              unoptimized
-            />
-          </div>
+          <MarkAvatar size={56} className="p-2" />
         )}
       </div>
       <div className="min-w-0">

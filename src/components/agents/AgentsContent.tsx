@@ -3,7 +3,7 @@
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useState, useEffect, useTransition } from "react";
 import SafeImage from "@/components/ui/SafeImage";
-import InitialAvatar from "@/components/ui/InitialAvatar";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 import Link from "next/link";
 import { listAgents, type AgentListItem } from "@/lib/api/agents";
 import {
@@ -207,7 +207,7 @@ function AgentApiCard({ agent }: { agent: AgentListItem }) {
             {agent.avatar ? (
               <SafeImage src={agent.avatar} alt={agent.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              <InitialAvatar name={agent.name} letters={2} className="text-[15px]" />
+              <MarkAvatar size={56} className="p-2.5" />
             )}
           </div>
 

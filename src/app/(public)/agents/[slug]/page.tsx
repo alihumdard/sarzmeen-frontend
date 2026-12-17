@@ -20,7 +20,7 @@ import { serverApi } from "@/lib/api/server";
 import type { AgentDetail } from "@/lib/api/agents";
 import type { Property } from "@/types/property";
 import { callDisplay, callHref, whatsappAbout } from "@/lib/contactLinks";
-import InitialAvatar from "@/components/ui/InitialAvatar";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 
 type AgentPageProps = {
   params: Promise<{ slug: string }>;
@@ -122,7 +122,7 @@ export default async function AgentPage({ params }: AgentPageProps) {
                   ) : (
                     /* Same two letters and colour as the listing card,
                        so a profile is recognisable from the list. */
-                    <InitialAvatar name={agent.name} letters={2} className="text-[26px]" />
+                    <MarkAvatar size={96} className="p-4" />
                   )}
                 </div>
 

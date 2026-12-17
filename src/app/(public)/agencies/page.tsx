@@ -13,6 +13,7 @@ import {
   VerifiedTickIcon,
 } from "@/components/ui/Icons";
 import { callHref } from "@/lib/contactLinks";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 
 /* Three rows of three, as on the agents list. */
 const PER_PAGE = 9;
@@ -156,18 +157,7 @@ function AgencyApiCard({ agency }: { agency: AgencyListItem }) {
             {agency.logo ? (
               <SafeImage src={agency.logo} alt={agency.name} fill sizes="56px" className="object-cover" unoptimized />
             ) : (
-              /* The client's choice for now: the SarzameenX mark where
-                 an agency has not supplied a logo. */
-              <div className="flex h-full w-full items-center justify-center bg-primary-light p-2.5">
-                <SafeImage
-                  src="/logos/sarzmeenx-icon.png"
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain"
-                  unoptimized
-                />
-              </div>
+              <MarkAvatar size={56} className="p-2.5" />
             )}
           </div>
 

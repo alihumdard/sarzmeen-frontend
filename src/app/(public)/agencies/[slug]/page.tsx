@@ -19,7 +19,7 @@ import ProfileVideos from "@/components/videos/ProfileVideos";
 import { serverApi } from "@/lib/api/server";
 import type { Property } from "@/types/property";
 import { callDisplay, callHref } from "@/lib/contactLinks";
-import InitialAvatar from "@/components/ui/InitialAvatar";
+import MarkAvatar from "@/components/ui/MarkAvatar";
 
 type AgencyData = {
   id: string;
@@ -148,18 +148,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                   {agency.logo ? (
                     <SafeImage src={agency.logo} alt={agency.name} fill sizes="96px" className="object-cover" unoptimized />
                   ) : (
-                    /* The client's choice for now: the SarzameenX mark
-                       where an agency has not supplied a logo. */
-                    <div className="flex h-full w-full items-center justify-center bg-primary-light p-4">
-                      <SafeImage
-                        src="/logos/sarzmeenx-icon.png"
-                        alt=""
-                        width={96}
-                        height={96}
-                        className="h-full w-full object-contain"
-                        unoptimized
-                      />
-                    </div>
+                    <MarkAvatar size={96} className="p-4" />
                   )}
                 </div>
 
@@ -225,7 +214,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                       {agency.owner.avatar ? (
                         <SafeImage src={agency.owner.avatar} alt={agency.owner.name} fill sizes="64px" className="object-cover" unoptimized />
                       ) : (
-                        <InitialAvatar name={agency.owner.name} letters={2} className="text-[17px]" />
+                        <MarkAvatar size={64} className="p-3" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -339,7 +328,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
                       {member.avatar ? (
                         <SafeImage src={member.avatar} alt={member.name} fill sizes="80px" className="object-cover" unoptimized />
                       ) : (
-                        <InitialAvatar name={member.name} letters={2} className="text-[20px]" />
+                        <MarkAvatar size={80} className="p-4" />
                       )}
                     </div>
                     <p className="mt-3 text-[14px] font-bold text-heading">{member.name}</p>
