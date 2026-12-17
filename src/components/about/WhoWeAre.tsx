@@ -10,7 +10,7 @@ const cardIcons = {
 
 export default function WhoWeAre() {
   return (
-    <section className="bg-white py-14">
+    <section className="bg-surface py-14">
       <div className="container-page grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
         {/* Copy */}
         <div>

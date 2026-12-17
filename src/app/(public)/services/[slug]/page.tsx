@@ -74,7 +74,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         image="/images/city-lahore-skyline.jpg"
       />
 
-      <section className="bg-white py-10 sm:py-14">
+      <section className="bg-surface py-10 sm:py-14">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
             {/* What the service is, and what it includes. */}

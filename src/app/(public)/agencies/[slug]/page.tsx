@@ -314,7 +314,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
 
       {/* Team */}
       {agency.agents && agency.agents.length > 0 && (
-        <section className="bg-white pb-12 pt-9">
+        <section className="bg-surface pb-12 pt-9">
           <div className="container-page">
             <h2 className="text-[19px] font-bold text-heading">
               Our Team
@@ -332,7 +332,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
               {agency.agents.map((member) => (
                 <div
                   key={member.id}
-                  className="rounded-lg border border-border bg-white p-5 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+                  className="rounded-xl border border-primary/15 bg-white p-5 text-center shadow-[0_1px_3px_rgba(15,35,28,0.06)] transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_14px_30px_-14px_rgba(31,122,77,0.3)]"
                 >
                   <Link href={`/agents/${member.slug}`} className="block">
                     <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full ring-2 ring-primary-light">
@@ -364,7 +364,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
 
       {/* What the agency has on the market, its own and its agents'. */}
       {listings.length > 0 && (
-        <section className="bg-white pb-12 pt-9">
+        <section className="bg-surface pb-12 pt-9">
           <div className="container-page">
             <h2 className="text-[19px] font-bold text-heading">
               Listings by {agency.name}

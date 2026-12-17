@@ -19,7 +19,7 @@ const statIcons = [
 
 export default function AboutStats() {
   return (
-    <section className="bg-white pb-14">
+    <section className="bg-surface pb-14">
       <div className="container-page">
         <dl className="grid grid-cols-2 place-items-center gap-y-8 rounded-lg border border-border bg-white px-4 py-8 sm:grid-cols-3 sm:place-items-stretch lg:grid-cols-5 lg:gap-y-0">
           {aboutStats.map((stat, index) => {

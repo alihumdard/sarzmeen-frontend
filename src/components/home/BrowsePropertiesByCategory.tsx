@@ -202,7 +202,7 @@ export default function BrowsePropertiesByCategory({ categories }: Props) {
   };
 
   return (
-    <section className="bg-white pt-10 sm:pt-12 pb-4 sm:pb-6">
+    <section className="bg-surface pt-10 sm:pt-12 pb-4 sm:pb-6">
       <div className="container-page">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
