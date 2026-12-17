@@ -314,7 +314,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
 
       {/* Team */}
       {agency.agents && agency.agents.length > 0 && (
-        <section className="bg-white pt-9">
+        <section className="bg-white pb-12 pt-9">
           <div className="container-page">
             <h2 className="text-[19px] font-bold text-heading">
               Our Team
@@ -364,7 +364,7 @@ export default async function AgencyPage({ params }: AgencyPageProps) {
 
       {/* What the agency has on the market, its own and its agents'. */}
       {listings.length > 0 && (
-        <section className="bg-white pt-9">
+        <section className="bg-white pb-12 pt-9">
           <div className="container-page">
             <h2 className="text-[19px] font-bold text-heading">
               Listings by {agency.name}
